@@ -1,6 +1,6 @@
 /**
  * Builds the 3D models into public/models/.   node scripts/models/build.mjs [name]
- * Positions, normals and shading are rounded, packed with meshoptimizer and the file is compressed, so a whole robot is under a megabyte.
+ * Positions, normals and shading are rounded, packed with meshoptimizer and the file is compressed, so a whole machine is far under a megabyte.
  */
 import { gzipSync } from 'node:zlib';
 import { MeshoptEncoder } from 'meshoptimizer';
@@ -10,7 +10,7 @@ const only = process.argv[2];
 mkdirSync('public/models', { recursive: true });
 await MeshoptEncoder.ready;
 
-for (const name of ['motor', 'arm']) {
+for (const name of ['motor']) {
   if ((only && only !== name) || !existsSync(`scripts/models/${name}.mjs`)) continue;
   const t = Date.now(), parts = await (await import(`./${name}.mjs`)).default();
   const head = {}, chunks = [];

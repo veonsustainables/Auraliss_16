@@ -1,4 +1,4 @@
-/** Services, Factory Automation and Digital Twin. */
+/** Services and Digital Twin. Factory Automation has its own file. */
 import { all, along, atEnd, mix, onPhone, part, scrub, settle, show, soft, trace } from './kit';
 
 /** Three layers lift off each other. Then a signal passes down through them, and each one lights up. */
@@ -35,36 +35,6 @@ export function throughput(el: HTMLElement) {
     head.style.transform = `translate(${(at.x / 1000) * svg.clientWidth}px, ${(at.y / 360) * svg.clientHeight}px)`;
     head.style.opacity = k > 0.005 && k < 0.999 ? '1' : '0';
   }, { from: 'top 80%', to: 'center 42%' });
-}
-
-export function ladder(el: HTMLElement) {
-  const rails = el.querySelector<HTMLElement>('.rails')!, rungs = all(el, '.rung');
-  atEnd(() => { rails.style.removeProperty('--rails'); rungs.forEach((r) => { r.dataset.on = ''; r.style.cssText = ''; all(r, '.contact').forEach((c) => delete c.dataset.on); }); });
-  scrub(el, (p) => {
-    rails.style.setProperty('--rails', String(settle(part(p, 0, 0.22))));
-    rungs.forEach((r, i) => {
-      r.style.setProperty('--ink', settle(part(p, 0.08 + i * 0.05, 0.26 + i * 0.05)).toFixed(3));
-      // The current runs to the first contact, waits, passes, and only a complete rung moves something.
-      const k = part(p, 0.36 + i * 0.145, 0.36 + (i + 1) * 0.145), run = k < 0.3 ? soft(k / 0.3) * 0.17 : k < 0.6 ? mix(0.17, 0.52, soft((k - 0.3) / 0.3)) : mix(0.52, 1, soft(part(k, 0.6, 0.9)));
-      r.style.setProperty('--run', run.toFixed(3));
-      const [a, b] = all(r, '.contact');
-      a!.toggleAttribute('data-on', k > 0.3);
-      b!.toggleAttribute('data-on', k > 0.6);
-      r.toggleAttribute('data-on', k > 0.9);
-    });
-  });
-}
-
-export function sorting(el: HTMLElement) {
-  const svg = el.querySelector('svg')!, ways = all<SVGPathElement>(svg, '[data-lane]'), lengths = ways.map((w) => w.getTotalLength()), pieces = all<SVGGElement>(svg, '[data-piece]').map((g) => ({ g, lane: Number(g.dataset.piece), rest: g.getAttribute('transform')! }));
-  const count = [0, 0, 0], plan = pieces.map(({ g, lane, rest }, i) => ({ g, lane, rest, end: lengths[lane]! - 70 - count[lane]!++ * 66, i }));
-  atEnd(() => plan.forEach((q) => { q.g.setAttribute('transform', q.rest); q.g.style.opacity = ''; }));
-  scrub(svg, (p) => plan.forEach((q) => {
-    const k = part(p, q.i * 0.045, 0.5 + q.i * 0.045), way = ways[q.lane]!, at = Math.min(q.end, k * q.end), a = way.getPointAtLength(at), b = way.getPointAtLength(Math.min(q.end, at + 6)), lean = Math.atan2(b.y - a.y, b.x - a.x) * 57.3;
-    // Each piece leans into the turn and slows down at its place.
-    q.g.setAttribute('transform', k >= 1 ? q.rest : `translate(${a.x.toFixed(1)} ${a.y.toFixed(1)}) rotate(${(lean * 0.7).toFixed(1)})`);
-    q.g.style.opacity = String(part(k, 0, 0.06));
-  }), { from: 'top 82%', to: 'center 40%' });
 }
 
 /** The same formula as in src/components/seq/InStep.astro. */

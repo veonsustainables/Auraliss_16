@@ -13,7 +13,7 @@ export const site = {
   /** The same slogan, broken into lines for the first screen. */
   sloganLines: ['From factory', 'floor to final', 'decision'],
   description:
-    'AURALISS automates factories and builds digital twins of the machines inside them.', // DRAFT
+    'AURALISS brings live data from the machines a factory already owns to a phone and a web dashboard, and builds digital twins from it.', // DRAFT
 };
 
 export const nav: NavItem[] = [
@@ -22,7 +22,7 @@ export const nav: NavItem[] = [
     label: 'Services',
     href: '/services',
     children: [
-      { label: 'Factory Automation', href: '/services/factory-automation', note: 'Machines that run as one line' }, // DRAFT
+      { label: 'Factory Automation', href: '/services/factory-automation', note: 'Live data from your machines' }, // DRAFT
       { label: 'Digital Twin', href: '/services/digital-twin', note: 'A working copy to test on' }, // DRAFT
     ],
   },

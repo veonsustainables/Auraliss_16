@@ -1,8 +1,8 @@
 /** Murmur, the listening agent. Many slivers of light that fly as one flock, and gather where something changes. */
 import { AdditiveBlending, Group, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, OctahedronGeometry, ShaderMaterial, Sphere } from 'three';
 import { Actor, type View } from '../actor';
-import { makeSurroundings } from '../robots/materials';
-import { follow, Spring, wander } from '../robots/motion';
+import { makeSurroundings } from '../shared/materials';
+import { follow, Spring, wander } from '../shared/motion';
 import type { Direction } from '../score';
 
 const vertexShader = /* glsl */ `

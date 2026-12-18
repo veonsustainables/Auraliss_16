@@ -9,7 +9,7 @@ const { title, note, lines } = products.talk;
 <section class="band talk" data-scene="studio" data-air='{"auraX":0,"floor":0.5,"horizon":-0.36,"power":0.5}' data-seq="talk">
   <div class="head"><h2 data-reveal>{title}</h2><p class="seq__note" data-rise>{note}</p></div>
   <div class="call">
-    <div class="side"><Mark actor="ayam" class="figure" enter="walk-left" ask={{ yaw: 24, look: 'other', ears: 0.9 }} /></div>
+    <div class="side"><Mark actor="ayam" class="figure" enter="walk-left" ask={{ yaw: 24, look: 'other', pose: 'cross' }} /></div>
     <ol>
       {lines.map((l) => (
         <li data-who={l.who}>
@@ -28,6 +28,7 @@ const { title, note, lines } = products.talk;
   .call { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr) minmax(0, 0.8fr); gap: var(--s4); min-height: 130svh; }
   .side { position: relative; }
   .figure { position: sticky !important; top: 30svh; height: min(48svh, 34rem); }
+  .side:first-child .figure { top: 22svh; height: min(58svh, 42rem); }
   .side:last-child { margin-right: calc(var(--gutter) * -0.7); }
   ol { display: grid; align-content: space-evenly; padding: 12svh 5vw; }
   li { position: relative; display: grid; gap: var(--s3); }
@@ -38,7 +39,7 @@ const { title, note, lines } = products.talk;
   @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
     .call { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); min-height: 0; gap: var(--s5) 0; }
     .side:last-child { margin: 0; }
-    .figure { position: relative !important; top: 0; height: 28svh; }
+    .figure, .side:first-child .figure { position: relative !important; top: 0; height: 28svh; }
     ol { grid-row: 2; grid-column: 1 / 3; gap: var(--s5); padding: 0; }
   }
 </style>

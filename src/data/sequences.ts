@@ -14,30 +14,16 @@ export const services = {
   layers: {
     title: 'Three layers, one system',
     items: [
-      { name: 'Sensing', text: 'Feels what the machine is doing.' },
-      { name: 'Data', text: 'Gives every reading a meaning.' },
-      { name: 'Control', text: 'Acts on it, within the limits you set.' },
+      { name: 'Sensors', text: 'Feel what the machine is doing.' },
+      { name: 'Software', text: 'Gives every reading a meaning.' },
+      { name: 'Screens', text: 'Show it on your phone and in a browser.' },
     ],
   },
-  line: { title: 'What a calmer line looks like', before: 'Before', after: 'After the first station', note: 'Illustrative, not a measurement.' },
-};
-
-export const factory = {
-  ladder: {
-    title: 'One condition at a time',
-    text: 'This is how a controller reads its program. A rung lights up when everything on it is true, and only then does something move.',
-    rungs: [
-      { needs: ['Guard closed', 'Part in place'], then: 'Clamp' },
-      { needs: ['Clamp holds', 'Arm is free'], then: 'Load' },
-      { needs: ['Part loaded', 'Tool ready'], then: 'Shape' },
-      { needs: ['Check passed', 'Exit clear'], then: 'Release' },
-    ],
-  },
-  sort: { title: 'Everything to its own lane', text: 'Parts and readings arrive mixed. They leave in order.', lanes: ['Good parts', 'Check again', 'Readings for the twin'] },
+  line: { title: 'What a calmer week looks like', before: 'Before', after: 'Since you can see the machine', note: 'Illustrative, not a measurement.' },
 };
 
 export const twin = {
-  step: { title: 'Until both beat as one', text: 'At first the copy trails behind. Reading by reading, it learns the rhythm of the machine.', real: 'The machine', copy: 'Its twin', note: 'Illustrative.' },
+  step: { title: 'Until both beat as one', text: 'At first the copy trails behind. Reading by reading, the sensors teach it the machine’s rhythm.', real: 'The machine', copy: 'Its twin', note: 'Illustrative.' },
   futures: { title: 'Four futures, one choice', text: 'Every branch runs on the twin. Only the one you choose reaches the floor.', now: 'Today', branches: ['Run it faster', 'Change the tool', 'Add a shift', 'Leave it as it is'], chosen: 1 },
 };
 

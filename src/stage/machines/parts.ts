@@ -1,7 +1,7 @@
 /** Helpers for machines: every part has its own light, so one can be picked out of many. */
 import { BufferAttribute, Color, Group, Mesh, type BufferGeometry, type MeshPhysicalMaterialParameters, type Texture } from 'three';
-import { glowColor, surface, type Surroundings } from '../robots/materials';
-import type { Model } from '../robots/models';
+import { glowColor, surface, type Surroundings } from '../shared/materials';
+import type { Model } from '../shared/models';
 
 const FINISH: Record<'white' | 'black' | 'steel' | 'dark', MeshPhysicalMaterialParameters> = {
   white: { color: new Color(0.9, 0.92, 0.92), roughness: 0.36, clearcoat: 0.9, clearcoatRoughness: 0.12 },

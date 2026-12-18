@@ -1,0 +1,59 @@
+---
+/**
+ * The existing machine with six sensors, their lines, and the unit that reads them. A group for use inside an <svg>.
+ * The drawing is 700 wide and stands on the line y = 640. Text keeps its size on the screen: --u is how many units make one pixel.
+ */
+import Machine from './Machine.astro';
+import { journey } from '../../data/factory';
+interface Props { labels?: boolean }
+const { labels = true } = Astro.props;
+/** In the order of journey.sensors: place, line to the unit, and where the name stands. */
+const spots = [
+  { x: 464, y: 478, d: 'M464 478V249H417V190', lx: -15, ly: -3, end: true },
+  { x: 600, y: 478, d: 'M600 478V215H465V190', lx: 15, ly: 4 },
+  { x: 350, y: 380, d: 'M350 380V232H369V190', lx: -15, ly: 4, end: true },
+  { x: 530, y: 450, d: 'M530 450V232H441V190', lx: 15, ly: -2 },
+  { x: 400, y: 340, d: 'M400 340V266H393V190', lx: 13, ly: -17 },
+  { x: 150, y: 440, d: 'M150 440V215H345V190', lx: 15, ly: 4 },
+];
+const leds = [3, 5, 1, 4, 2, 0];
+---
+
+<g class="rig">
+  <g transform="translate(60 250)"><Machine /></g>
+  {spots.map((s, i) => <path class="trace r-line" data-wire={i} d={s.d}></path>)}
+  <g class="r-unit" data-unit>
+    <rect class="r-box" x="325" y="70" width="160" height="120" rx="8"></rect>
+    <path class="r-fine" d="M337 84H423V128H337Z"></path><path class="r-wave" d="M341 106H352L357 94L364 118L370 100L376 110L382 106H419"></path>
+    <path class="r-antenna" d="M452 84V70M452 70V46M440 58A16 16 0 0 1 440 34M464 58A16 16 0 0 0 464 34M432 64A27 27 0 0 1 432 28M472 64A27 27 0 0 0 472 28"></path>
+    {spots.map((_, i) => <circle class="r-led" data-led={i} data-on cx={345 + leds[i]! * 24} cy="172" r="5"></circle>)}
+    <text class="r-text r-text--unit" x="337" y="152">{journey.unit}</text>
+  </g>
+  {spots.map((s, i) => (
+    <g class="r-sensor" data-sensor={i} transform={`translate(${s.x} ${s.y})`}>
+      <g data-puck>
+        <circle class="r-ring" r="17"></circle>
+        <rect class="r-puck" x="-9" y="-9" width="18" height="18" rx="5"></rect><circle class="r-core" r="3"></circle>
+        {labels && <text class="r-text r-name" text-anchor={s.end ? 'end' : 'start'} x={s.lx} y={s.ly}>{journey.sensors[i]}</text>}
+      </g>
+    </g>
+  ))}
+</g>
+
+<style is:global>
+  .rig { --u: 1; }
+  .r-line { stroke: var(--turquoise); stroke-width: 1.4; }
+  .r-box { fill: rgb(4 22 21 / 0.95); stroke: var(--white); stroke-width: 1.75; vector-effect: non-scaling-stroke; }
+  .r-fine { fill: rgb(44 221 203 / 0.08); stroke: var(--line-strong); stroke-width: 1; vector-effect: non-scaling-stroke; }
+  .r-wave { fill: none; stroke: var(--turquoise); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+  .r-antenna { fill: none; stroke: var(--line-strong); stroke-width: 1.5; vector-effect: non-scaling-stroke; stroke-linecap: round; transition: stroke var(--t-ui); }
+  .r-unit[data-sending] .r-antenna { stroke: var(--turquoise); }
+  .r-led { fill: rgb(255 255 255 / 0.16); transition: fill 0.3s; }
+  .r-led[data-on] { fill: var(--turquoise); }
+  .r-puck { fill: var(--turquoise); stroke: var(--black); stroke-width: 1.5; }
+  .r-core { fill: var(--white); }
+  .r-ring { fill: none; stroke: var(--turquoise); stroke-width: 1.2; opacity: 0.45; vector-effect: non-scaling-stroke; }
+  .r-text { font-family: var(--font); font-size: calc(var(--u) * 14px); font-weight: 400; fill: var(--white); }
+  .r-name { paint-order: stroke; stroke: rgb(0 8 8 / 0.9); stroke-width: calc(var(--u) * 5px); stroke-linejoin: round; }
+  .r-text--unit { font-size: 15px; fill: var(--turquoise-25); }
+</style>

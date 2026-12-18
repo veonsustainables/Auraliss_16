@@ -1,16 +1,16 @@
 ---
 title: Where to start with automation
-summary: How to choose the first station to automate.
+summary: How to choose the first machine to watch.
 date: 2026-12-10
 placeholder: true
 ---
 
-Start where people wait. A station that often holds up the next one is usually a better first choice than the most impressive machine.
+Start with the machine you would miss first. It is rarely the newest one. Often it is a pump that everybody has stopped noticing.
 
-## Watch before you change
+## Listen before you change anything
 
-Follow one part through the whole line and write down each time it stops. The list shows you where to look.
+You do not need a new machine to learn something new. A few sensors on the one you have will show how warm it runs, how much it shakes and how hard it works.
 
 ## Keep the first step small
 
-One station that works well teaches more than a whole line that is half finished.
+One machine that people really look at teaches more than a whole hall of charts that nobody opens.

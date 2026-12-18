@@ -1,0 +1,24 @@
+---
+/** A phone or a laptop around an illustrative dashboard. Its size comes from `width` on the element. Purely a picture, so it is hidden from screen readers. */
+import Dash from './Dash.astro';
+interface Props { kind: 'phone' | 'laptop'; view?: number; class?: string; id?: string }
+const { kind, view = 0, class: cls, id, ...rest } = Astro.props;
+---
+
+<div {...rest} id={id} class:list={['device', kind, cls]} aria-hidden="true" data-device={kind}>
+  <div class="lid"><div class="screen"><Dash device={kind === 'phone' ? 'app' : 'web'} view={view} /><slot /></div></div>
+  {kind === 'laptop' && <div class="base"><i></i></div>}
+</div>
+
+<style>
+  .device { position: relative; }
+  .lid { position: relative; background: #05090a; box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 0.34), 0 2.5rem 5rem rgb(0 0 0 / 0.6), 0 0 5rem rgb(44 221 203 / 0.1); }
+  .screen { position: relative; container-type: inline-size; overflow: clip; }
+  .laptop .lid { padding: 1.6% 1.6% 2.2%; border-radius: 0.9rem 0.9rem 0 0; }
+  .laptop .screen { aspect-ratio: 16 / 10; border-radius: 0.3rem; }
+  .base { height: 0.85rem; margin: 0 -6%; border-radius: 0 0 1rem 1rem; background: linear-gradient(#2b3435, #0a0f10); box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.35), 0 1.5rem 3rem rgb(0 0 0 / 0.55); }
+  .base i { display: block; width: 16%; height: 0.35rem; margin: 0 auto; border-radius: 0 0 0.4rem 0.4rem; background: rgb(0 0 0 / 0.5); }
+  .phone .lid { padding: 3%; border-radius: 12% / 6%; }
+  .phone .screen { aspect-ratio: 9 / 18.6; border-radius: 10% / 5%; }
+  .phone .screen::before { content: ''; position: absolute; z-index: 1; left: 50%; top: 2.2%; width: 30%; height: 3%; translate: -50%; border-radius: 99px; background: #05090a; }
+</style>

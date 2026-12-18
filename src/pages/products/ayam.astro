@@ -12,9 +12,9 @@ import { ayam } from '../../data/products';
 <Base title={pages.ayam.title} description={pages.ayam.summary} page="ayam" draft="src/data/pages.ts and src/data/products.ts">
   <!-- One continuous shot. It walks in with the title and stays while the words go by. -->
   <section class="shot" data-scene="studio">
-    <div class="shot__view"><div class="shot__hold" data-hold><Mark actor="ayam" class="star" enter="walk-right" ask={{ yaw: -36, ears: 0.8, pace: 0.85 }} describe /></div></div>
+    <div class="shot__view"><div class="shot__hold" data-hold><Mark actor="ayam" class="star" enter="walk-right" ask={{ yaw: -30, pose: 'cross', pace: 0.9 }} describe /></div></div>
     <div class="shot__text" data-steps>
-      <div data-cue='{"ayam":{"yaw":-36,"zoom":1,"sit":0,"crouch":0,"look":"cursor","ears":0.8,"tilt":0}}'>
+      <div data-cue='{"ayam":{"yaw":-30,"zoom":1,"sit":0,"crouch":0,"pose":"cross","look":"cursor"}}'>
         <h1 class="name" data-reveal>{pages.ayam.headline}</h1>
         <p class="lead" data-rise="0.4">{pages.ayam.summary}</p>
         <div class="actions" data-rise="0.55"><a class="button" href={link('/contact')}>Talk to us</a><a class="button button--line" href={link('/products/zyren')}>Meet Zyren</a></div>
@@ -45,7 +45,7 @@ import { ayam } from '../../data/products';
 
 <style>
   .shot__hold { display: grid; align-items: end; padding-bottom: 13svh; }
-  .star { height: min(70svh, 54rem); }
+  .star { height: min(80svh, 62rem); }
   .name { font-size: min(calc(var(--size-hero) * 1.35), 24svh); line-height: 0.9; letter-spacing: -0.05em; margin-left: -0.05em; }
   .open { display: grid; gap: var(--s5); }
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
@@ -59,7 +59,7 @@ import { ayam } from '../../data/products';
   .does { margin-top: var(--s6); }
   @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
     .shot__hold { align-items: start; padding: calc(var(--header-h) + 2svh) 0 0; }
-    .star { height: 40svh; margin: 0 calc(var(--gutter) * -1); }
+    .star { height: 43svh; margin: 0 calc(var(--gutter) * -1); }
     .name { font-size: min(26vw, 13svh); }
     .machine { height: 34svh; margin: 0 calc(var(--gutter) * -1); }
     .parts { grid-template-columns: repeat(2, minmax(0, 1fr)); }

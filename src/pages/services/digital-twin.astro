@@ -12,22 +12,23 @@ const cue = (scan: number, yaw: number, ayam: Direction & { act?: string }) => J
 ---
 
 <Base title={pages.digitalTwin.title} description={pages.digitalTwin.summary} page="digital-twin" draft="src/data/pages.ts and src/data/services.ts">
-  <!-- One continuous shot: a machine, the light that measures it, and the copy that is left behind. -->
+  <!-- One continuous shot: a machine, its live readings, and the copy they build. -->
   <section class="shot" data-scene="studio">
     <div class="shot__view"><div class="shot__hold" data-hold>
       <Mark actor="motor" class="machine" id="machine" ask={{ yaw: -30, scan: 0, speed: 0.5 }} describe />
       <Mark actor="twin" class="machine" id="twin" ask={{ yaw: -30, scan: 0, speed: 0.5 }} describe />
-      <!-- He watches the light go by, and is delighted by what it leaves behind. -->
-      <Mark actor="ayam" class="watcher" enter="walk-left" ask={{ yaw: 20, look: 'ahead' }} describe />
+      <svg class="feed" viewBox="0 0 120 100" aria-hidden="true" data-seq="feed">{[24, 60, 96].map((x, i) => <><path class="trace" d={`M${x} 0V100`}></path><rect x="-5" y="-5" width="10" height="10" rx="3" transform={`translate(${x} ${24 + i * 26})`}></rect></>)}</svg>
+      <!-- He checks the readings as the copy appears. -->
+      <Mark actor="ayam" class="watcher" enter="walk-left" ask={{ yaw: 24, look: 'ahead', pose: 'read' }} describe />
     </div></div>
     <div class="shot__text" data-steps>
-      <div data-cue={cue(0, -30, { look: '#machine', ears: 0.6, crouch: 0 })}>
+      <div data-cue={cue(0, -30, { look: '#machine', pose: 'read', crouch: 0 })}>
         <h1 class="huge" data-reveal data-quiet>{pages.digitalTwin.headline}</h1>
         <p class="lead" data-rise="0.4">{pages.digitalTwin.summary}</p>
         <div data-rise="0.55"><a class="button" href={link('/contact')}>Talk to us</a></div>
       </div>
-      <div class="step" data-cue={cue(1, -30, { look: '#twin', ears: 1, crouch: 0, act: 'hop' })}><h2>{twin.scanTitle}</h2><p class="lead">{twin.scanText}</p></div>
-      <div class="step push" data-cue={cue(1, -24, { look: '#twin', ears: 1, crouch: 0, act: 'perk' })}>
+      <div class="step" data-cue={cue(1, -30, { look: '#twin', pose: 'cross', crouch: 0, act: 'nod' })}><h2>{twin.scanTitle}</h2><p class="lead">{twin.scanText}</p></div>
+      <div class="step push" data-cue={cue(1, -24, { look: '#twin', pose: 'read', crouch: 0 })}>
         <h2>{twin.pushTitle}</h2><p class="lead">{twin.pushText}</p>
         <div class="control card">
           <label for="speed">{twin.slider} <output for="speed" data-speed-value>100%</output></label>
@@ -53,7 +54,10 @@ const cue = (scan: number, yaw: number, ayam: Direction & { act?: string }) => J
 <style>
   .shot__hold { display: grid; align-content: center; gap: 1svh; padding-top: var(--header-h); }
   .machine { height: min(40svh, 31rem); }
-  .watcher { position: absolute; left: -5%; bottom: 5svh; width: 22%; height: min(24svh, 19rem); }
+  .feed { position: absolute; left: 50%; top: calc(50% + var(--header-h) / 2); height: 13svh; aspect-ratio: 1.2; translate: -50% -50%; overflow: visible; }
+  .feed rect { fill: var(--white); }
+  .feed path { opacity: 0.6; }
+  .watcher { position: absolute; left: -3%; bottom: 5svh; width: 22%; height: min(32svh, 26rem); }
   .shot h1 { max-width: 9ch; }
   .control { max-width: 26rem; padding: var(--s4); display: grid; gap: var(--s3); margin-top: var(--s2); background: rgb(0 0 0 / 0.72); }
   label { display: flex; justify-content: space-between; font-weight: var(--weight-strong); }
@@ -67,7 +71,7 @@ const cue = (scan: number, yaw: number, ayam: Direction & { act?: string }) => J
   @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
     .shot__hold { align-content: start; padding: calc(var(--header-h) + 1svh) 0 0; gap: 0; }
     .machine { height: 19svh; }
-    .watcher { display: none; }
+    .watcher, .feed { display: none; }
     .shot .push { padding-bottom: var(--s4); gap: var(--s2); }
     .push h2 { font-size: 1.85rem; }
     .shot h1 { font-size: min(12.4vw, 6.4svh); }

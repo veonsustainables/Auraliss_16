@@ -1,0 +1,38 @@
+---
+/** Factory Automation: six kinds of sensor, one after the other in focus, each with a signal of its own. */
+import '../../styles/sequences.css';
+import { signatures as s } from '../../data/factory';
+import { plot } from '../../lib/live';
+const SPAN: Record<string, number> = { vibration: 7, temperature: 26, pressure: 12, current: 8, flow: 7, level: 13 };
+---
+
+<section class="seq signatures" data-scene="still" data-air='{"auraX":0.5}' data-seq="signatures">
+  <div class="seq__hold">
+    <div class="head"><h2>{s.title}</h2><p class="seq__note">{s.note}</p></div>
+    <ol>
+      {s.items.map((it) => (
+        <li data-on>
+          <div class="name"><h3>{it.name}</h3><p>{it.text}</p></div>
+          <svg viewBox="0 0 300 100" preserveAspectRatio="none" aria-hidden="true"><path class="trace" data-signal={it.kind} data-span={SPAN[it.kind]} d={plot(it.kind, 3, { n: it.kind === 'vibration' ? 260 : 130, span: SPAN[it.kind] })}></path></svg>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  .signatures { height: 420svh; }
+  .seq__hold { align-content: stretch; grid-template-rows: auto minmax(0, 1fr); gap: var(--s4); }
+  .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); }
+  ol { display: flex; flex-direction: column; min-height: 0; }
+  li { --on: 1; flex: 1 1 0; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); grid-template-rows: minmax(0, 1fr); align-items: center; gap: var(--s5); border-top: 1px solid var(--line); overflow: clip; }
+  li:last-child { border-bottom: 1px solid var(--line); }
+  h3 { font-size: calc(var(--size-lead) + (var(--size-title) - var(--size-lead)) * var(--on)); line-height: 1.05; opacity: calc(0.45 + 0.55 * var(--on)); }
+  .name { display: grid; gap: calc(var(--s3) * var(--on)); }
+  .name p { max-width: 24rem; color: var(--text-soft); line-height: 1.4; opacity: calc(var(--on) * 2 - 1); height: calc(3.1em * var(--on)); overflow: clip; }
+  svg { width: 100%; height: calc(100% - 1.6rem * var(--on)); overflow: visible; }
+  .trace { stroke-width: 2; opacity: calc(0.4 + 0.6 * var(--on)); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) { .signatures { height: 300svh; } li { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); gap: 0; padding-top: 0.4rem; } .name p { height: calc(2.9em * var(--on)); } }
+  :global(html[data-motion='reduce']) .signatures li, :global(html:not(.js)) .signatures li { --on: 0.45; flex: none; height: 9rem; }
+  :global(html[data-motion='reduce']) .signatures .name p, :global(html:not(.js)) .signatures .name p { opacity: 1; height: auto; }
+</style>

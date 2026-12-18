@@ -13,10 +13,9 @@ const address = process.env.SITE ?? 'http://localhost:4331', only = process.argv
 
 const shots = {
   zyren: { ask: { yaw: -14, look: 'ahead', open: 0.5 }, box: [1300, 1000] },
-  ayam: { ask: { yaw: -22, look: 'ahead' }, box: [1000, 980] },
+  ayam: { ask: { yaw: -24, look: 'ahead', pose: 'cross' }, box: [900, 1080] },
   motor: { ask: { yaw: -28 }, box: [1300, 760] },
   twin: { ask: { yaw: -28, scan: 1, split: 0 }, box: [1300, 760] },
-  cell: { ask: { yaw: 14, step: 3 }, box: [1500, 900] },
   kiln: { ask: { shape: 0 }, box: [900, 900], scene: 'silk' },
   murmur: { ask: { shape: 0 }, box: [1000, 800], scene: 'silk' },
 };

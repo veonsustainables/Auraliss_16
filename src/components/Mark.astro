@@ -7,7 +7,7 @@ import { link } from '../lib/link';
 import type { Direction } from '../stage/score';
 
 interface Props {
-  actor: 'zyren' | 'ayam' | 'motor' | 'twin' | 'cell' | 'kiln' | 'murmur';
+  actor: 'zyren' | 'ayam' | 'motor' | 'twin' | 'kiln' | 'murmur';
   class?: string;
   id?: string;
   /** How it comes in: here, walk-left, walk-right, descend. */
@@ -25,8 +25,8 @@ interface Props {
 const { actor, class: cls, id, enter = 'here', ask = {}, size, still, describe = false, ...rest } = Astro.props;
 const text = {
   zyren: 'Zyren, a white moth spirit with a soft collar, feathered antennae and large sea-green wings',
-  ayam: 'Ayam, a small cream-coloured creature with big ears, a ringed tail and a turquoise scarf, holding a wrench and a device with a hologram of a motor',
-  motor: 'A gear motor', twin: 'A digital twin of the motor, drawn in light', cell: 'A white industrial arm over a conveyor, assembling a motor',
+  ayam: 'Ayam, the lead engineer: a tall silver wolf in a long dark work coat with turquoise seams, and a device on his wrist that shows live readings',
+  motor: 'A gear motor', twin: 'A digital twin of the motor, drawn in light',
   kiln: 'Kiln, an agent shown as a cube of small blocks that keeps rearranging itself', murmur: 'Murmur, an agent shown as a flock of small bright slivers moving as one',
 }[actor];
 ---

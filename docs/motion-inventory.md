@@ -1,8 +1,8 @@
 # Motion inventory
 
-Every moving sequence on the site at tag `v2-frozen`, before update v2.1. No new sequence may repeat one of these.
+Every moving sequence on the site. The first part is the site before update v2.1. No new sequence may repeat one of these.
 
-The second part lists what v2.1 added. How the characters move now is in [characters.md](characters.md).
+The second part lists what v2.1 added, the third what v2.2 rebuilt for Factory Automation. How the characters move now is in [characters.md](characters.md).
 
 Three things hold everywhere, and new sequences should follow them:
 
@@ -32,9 +32,9 @@ Three things hold everywhere, and new sequences should follow them:
 |---|---|
 | H1 | **Loader.** The number counts to 100 over a thin bar while the eclipse starts to glow behind it. Not tied to scroll. |
 | H2 | **Opening.** Zyren glides in from the side and folds. Ayam stands beside her. Both stand before the eclipse and look at the cursor. |
-| H3 | **Factory machine.** An arm builds a motor on a conveyor, part by part, in a loop on its own clock. |
+| H3 | Replaced in v2.2, see the last part. |
 | H4 | **Scan to twin.** A sheet of light crosses the motor once, and its twin appears beside it where the light has passed. |
-| H5 | **Showcase.** Three lines of large type rise in turn. Ayam walks in from the left, Zyren glides down, and they look at each other. Background clips play here when there are any. |
+| H5 | **Showcase.** Three lines of large type rise in turn. Ayam walks in from the left, reading his data, Zyren glides down, and they look at each other. Background clips play here when there are any. |
 | H6 | **Testimonials in depth.** Three quotes move at slightly different speeds. Not on phones. |
 | H7 | **Research title.** The title stays in place while the topics pass beside it. |
 
@@ -52,7 +52,7 @@ The two service sections and "Which one first?" use only S1, S2 and S4.
 
 | Id | Sequence |
 |---|---|
-| F1 | **One machine being built.** The picture holds while five stations scroll past. The arm loads, shapes, joins, checks with a sheet of light, and packs. The view turns a little at each station. |
+| F1 | Replaced in v2.2, see the last part. |
 
 ## Digital Twin
 
@@ -67,13 +67,13 @@ The two service sections and "Which one first?" use only S1, S2 and S4.
 |---|---|
 | P1 | **Ayam arrives.** He walks in from the left to an empty floor. |
 | P2 | **Zyren arrives.** She glides down from the right. |
-| P3 | **Three moments, two reactions.** The picture holds while three situations scroll past. Each changes the pose of both: he crouches, sits or stands, and she half opens, opens or folds. |
+| P3 | **Three moments, two reactions.** The picture holds while three situations scroll past. Each changes the pose of both: he kneels, reads or folds his arms, and she half opens, opens or folds. |
 
 ## Ayam
 
 | Id | Sequence |
 |---|---|
-| A1 | **One shot of Ayam.** He walks in from the right. The steps bring a close-up of the face, then low and sideways, then sitting with a head tilt. |
+| A1 | **One shot of Ayam.** He walks in from the right. The steps bring a close-up of the face, then on one knee, then sitting on his equipment case. |
 | A2 | **Open machine.** The motor comes apart along its axis. Pointing at a part in the list lifts it and lights it up. |
 
 ## Zyren
@@ -98,13 +98,13 @@ Only S1 to S6, with S7 at the end of Research. On Research, one question fills t
 
 | Id | Sequence |
 |---|---|
-| C1 | **Being watched.** Both characters look at the field you are filling in. They react when the message is checked: she opens and he hops, or she nods and he perks up. Not tied to scroll. |
+| C1 | **Being watched.** Both characters look at the field you are filling in. They react when the message is checked: she opens and he nods once, or she nods and he looks up. Not tied to scroll. |
 
 ## Page not found
 
 | Id | Sequence |
 |---|---|
-| N1 | **Looking too.** Ayam walks in from the right, low to the floor, and searches. |
+| N1 | **Looking too.** Ayam walks in from the right, goes down on one knee and searches. |
 
 ---
 
@@ -119,16 +119,14 @@ Same line weights, colours, easing and timing as above. One lead movement at a t
 | Home | **Net of questions.** Points circle three questions, come closer and link. Illustrative. | Fewer points, no drift. |
 | Home | **Light over the team.** One light passes over the portraits and uncovers them. | Both portraits of a row at once. |
 | Home | **The name.** It stretches with the speed of the scroll, springs back, and four lines start up below it. | Smaller stretch, no typing. |
-| Services | **Three layers.** One block comes apart into sensing, data and control. A signal rises through them. | Above the text, smaller gaps. |
+| Services | **Three layers.** One block comes apart into sensors, software and screens. A signal rises through them. | Above the text, smaller gaps. |
 | Services | **Calmer line.** A nervous line draws itself, settles and climbs. Illustrative. | Lower drawing. |
-| Factory Automation | **Ladder logic.** The diagram draws, then each rung lights up when both conditions are true. | Labels below each other. |
-| Factory Automation | **Sorting.** Mixed pieces run along a belt, lean into the turn and stop in their lane. | Larger pieces, lanes as a list. |
 | Digital Twin | **In step.** The twin's pulse trails behind the machine's, overshoots once and locks. Illustrative. | Fewer points. |
 | Digital Twin | **Four futures.** Today branches into four. Three fade, the chosen one stays. | Names beside short branches. |
 | Products | **Conversation.** Each line runs across from one to the other, and the other one reacts. | Characters above the lines. |
 | Products | **Orbits.** Two ring systems come together around one centre. | Smaller rings. |
 | Ayam | **Dimension lines.** They grow around the closed machine, as on a drawing. No numbers. | Text above the machine. |
-| Ayam | **Parts tree.** Branches grow, then the parts take their places. Ayam watches, and hops at the end. | Ayam above the tree. |
+| Ayam | **Parts tree.** Branches grow, then the parts take their places. Ayam points it out, nods once at the end and folds his arms. | Ayam above the tree. |
 | Zyren | **Dial.** A ring of three parts jumps to Admin, Advisor and Decision and locks. | One role at a time below the dial. |
 | Zyren | **Gates.** A recommendation waits at four gates. The last one is yours. | Vertical. |
 | Agents | **Sentence to tool.** The words of a request fly to their places in a small tool. | Tool below the sentence. |
@@ -153,3 +151,21 @@ Same line weights, colours, easing and timing as above. One lead movement at a t
 | Ayam | The tree as an exploded view | The same page already opens the machine (A2). |
 
 Page not found has no new sequence. Nothing was planned for it.
+
+---
+
+# Rebuilt in v2.2: Factory Automation
+
+The two sequences of v2.1 on this page and the machine on Home showed the wrong business and were removed. These take their place. They show live monitoring of machines a factory already has. Copy is in `src/data/factory.ts`, code in `src/motion/sequences/factory.ts`, markup in `src/components/factory/`.
+
+| Page | Sequence | On phones |
+|---|---|---|
+| Factory Automation | **From machine to dashboard.** The picture holds while five steps scroll past: the machine you own, sensors go on, hardware reads them, software makes sense of it, you see it on a phone and in a browser. Ayam checks a sensor, reads the data, nods once and leaves the picture to the dashboards. | Without Ayam, and one thing at a time above the text. |
+| Factory Automation | **Sensor signatures.** Six readings take turns. Each one opens, writes its own kind of line, and closes to a thin trace. | The line below its name. |
+| Factory Automation | **Dashboard views.** A laptop and a phone turn a little in depth while Production, Energy, Maintenance and Alerts take turns. | Smaller, and only the current view is named. |
+| Factory Automation | **Alert and decision.** A reading crosses its limit and turns white. The phone rings, Zyren turns to it, and a marker settles on a recommendation. | Phone and Zyren above the text. |
+| Home | **Small version.** Sensors light up on a pump, and their data travels through the hardware unit to a phone. | Without labels. |
+| Services | **Motif.** Sensor, hardware and phone, joined by a point of light. | The same, above the heading. |
+| Digital Twin | **Feed.** While the twin is built, thin data lines run into it from the machine. | Left out. |
+
+Ayam's movements everywhere are slow and heavy since v2.2. See [characters.md](characters.md).

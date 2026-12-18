@@ -1,4 +1,4 @@
-/** The light the robots reflect: a dark room with soft boxes, long strips that draw highlights along their shells, and turquoise behind. */
+/** The light that shiny surfaces reflect: a dark room with soft boxes, long strips that draw highlights along their edges, and turquoise behind. */
 import { BoxGeometry, Color, Mesh, MeshBasicMaterial, PMREMGenerator, Scene, type WebGLRenderer } from 'three';
 
 export const TURQUOISE = new Color().setRGB(0.0252, 0.7231, 0.5972); // #2CDDCB in linear light

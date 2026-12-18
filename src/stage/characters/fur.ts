@@ -5,8 +5,8 @@
  */
 import { AdditiveBlending, BufferAttribute, Group, IcosahedronGeometry, InstancedBufferAttribute, InstancedBufferGeometry, Mesh, Object3D, Points, BufferGeometry, ShaderMaterial, Sphere, SphereGeometry, Vector3 } from 'three';
 import { mergeVertices } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
-import { makeSurroundings } from '../robots/materials';
-import { clamp } from '../robots/motion';
+import { makeSurroundings } from '../shared/materials';
+import { clamp } from '../shared/motion';
 
 export type V3 = readonly [number, number, number];
 export const TURQ = 'vec3(0.0252, 0.7231, 0.5972)';
@@ -101,9 +101,18 @@ export const common = /* glsl */ `
     vec3 p = (world - uRoot) / uUnit; float cloud = soft3(p * 4.2 + 3.0) * 0.5 + soft3(p * 11.0) * 0.2 + clamp(p.y / 1.7, 0.0, 1.0) * 0.3, g = uGather * 1.85 - 0.45, s = smoothstep(cloud - 0.42, cloud + 0.42, g);
     return s * s;
   }
+  /** The same grade for both characters: less colour, more contrast, deeper shadows, and darker toward the feet. */
+  vec3 grade(vec3 c, vec3 world) {
+    float l = dot(c, vec3(0.2126, 0.7152, 0.0722));
+    c = mix(vec3(l), c, 0.84);
+    c *= mix(0.6, 1.14, smoothstep(0.01, 0.34, l));
+    vec2 p = (world.xy - uRoot.xy) / uUnit;
+    return c * mix(0.62, 1.0, smoothstep(-0.15, 0.95, p.y)) * mix(1.0, 0.82, smoothstep(0.35, 1.0, abs(p.x)));
+  }
   /** The last step for every surface. */
   vec4 finish(vec3 c, float a, vec3 world) {
     float here = present(world);
+    c = grade(c, world);
     c = mix(${TURQ} * 0.9 + 0.12, c, mix(1.0, here, 0.7));
     a *= here;
     if (uMirror > 0.5) { float below = uFloor - world.y; if (below < -1.0) discard; a *= exp(-max(below, 0.0) / uFade); }
@@ -154,8 +163,8 @@ function furMaterial(look: BodyLook, strand: number) {
         // A silky line of light along the hair.
         float tl = dot(t, normalize(key + v)); c += base * pow(sqrt(max(0.0, 1.0 - tl * tl)), 26.0) * 0.28 * uKey * vH * wrap;
         // The aura behind shines through the tips.
-        float edge = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.2), behind = clamp(dot(n, normalize(uFrom)) * 0.75 + 0.35, 0.0, 1.0);
-        c += (${TURQ} * 0.85 + base * 0.3) * edge * behind * uRim * (0.25 + 0.95 * vH);
+        float edge = pow(1.0 - clamp(dot(n, v), 0.0, 1.0), 2.2), behind = clamp(dot(n, normalize(uFrom)) * 1.05 + 0.1, 0.0, 1.0);
+        c += (${TURQ} * 1.35 + base * 0.3) * edge * behind * uRim * (0.25 + 0.95 * vH);
         gl_FragColor = finish(c, a, vWorld);
       }`,
   });
@@ -175,9 +184,42 @@ export function fur(look: BodyLook, shells: number, form: Form, skin: Skin, { fr
   return mesh;
 }
 
+/** Heavy cloth on the same kind of form: one surface with a fine weave, soft folds and a sheen at the edge. `gloss` makes it leather. */
+export function cloth(look: BodyLook, form: Form, skin: (...p: Parameters<Skin>) => V3, { from = [0, 0, 0] as V3, detail = 16, gloss = 0, folds = 1 } = {}) {
+  const g = grow(form, (...p) => ({ color: skin(...p), length: 0, comb: [0, 0, 0] }), from, detail);
+  g.boundingSphere = new Sphere();
+  const mesh = new Mesh(g, new ShaderMaterial({
+    transparent: true, premultipliedAlpha: true, uniforms: { ...look, uGloss: { value: gloss }, uFolds: { value: folds } },
+    vertexShader: `
+      attribute vec3 aColor; varying vec3 vBase, vN, vColor, vWorld;
+      void main() { vBase = position; vColor = aColor; vN = normalize(mat3(modelMatrix) * normal); vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+    fragmentShader: `
+      uniform float uGloss, uFolds, uStrand; varying vec3 vBase, vN, vColor, vWorld;
+      ${common}
+      float relief(vec3 p) { return soft3(p * vec3(17.0, 8.0, 17.0)) * 0.7 + soft3(p * vec3(39.0, 24.0, 39.0)) * 0.3; }
+      void main() {
+        // Folds turn the surface a little, the weave only changes its tone and disappears when it is too small to see.
+        float e = 0.006, r = relief(vBase); vec3 d = vec3(relief(vBase + vec3(e, 0.0, 0.0)), relief(vBase + vec3(0.0, e, 0.0)), relief(vBase + vec3(0.0, 0.0, e))) - r;
+        vec3 s = normalize(vN), n = normalize(vN - d * 4.6 * uFolds), m = normalize(mix(s, n, 0.25)), v = vec3(0.0, 0.0, 1.0), key = normalize(vec3(-0.45, 0.85, 0.75));
+        float weave = mix(1.0, 0.82 + 0.36 * soft3(vBase * vec3(420.0, 760.0, 420.0)), smoothstep(0.009, 0.0056, uStrand) * (1.0 - uGloss));
+        float wrap = clamp(dot(n, key) * 0.7 + 0.3, 0.0, 1.0), sky = 0.5 + 0.5 * n.y;
+        vec3 c = vColor * weave * (wrap * wrap * 1.5 * uKey + 0.16 * sky + 0.07) * mix(0.72, 1.12, r);
+        c += vec3(0.75, 0.95, 0.95) * pow(max(0.0, dot(n, normalize(key + v))), mix(9.0, 46.0, uGloss)) * mix(0.035, 0.34, uGloss) * uKey;
+        float edge = pow(1.0 - clamp(dot(m, v), 0.0, 1.0), 3.4), behind = clamp(dot(m, normalize(uFrom)) * 1.05, 0.0, 1.0);
+        c += ${TURQ} * 1.5 * edge * behind * uRim;
+        gl_FragColor = finish(c, 1.0, vWorld);
+      }`,
+  }));
+  mesh.frustumCulled = false;
+  mesh.renderOrder = 1;
+  return mesh;
+}
+/** Where the front of a form is, for things that lie on it. */
+export function frontOf(form: Form, x: number, y: number, start = 0.4) { let z = start; for (let i = 0; i < 400 && form(x, y, z) > 0; i++) z -= Math.max(0.0005, form(x, y, z) * 0.6); return z; }
+
 /* ---------- eyes ---------- */
 
-export interface EyeColors { iris: V3; ring: V3; white: V3; wide: number; pupil: number }
+export interface EyeColors { iris: V3; ring: V3; white: V3; wide: number; pupil: number; /** Size of the wet highlight. Large ones look young. */ shine?: number }
 /** An eye with a lid above and below. It turns inside its lids. */
 export class Eye {
   readonly root = new Group();
@@ -188,11 +230,11 @@ export class Eye {
   constructor(look: BodyLook, shells: number, radius: number, colors: EyeColors, lid: V3) {
     const v = (c: V3) => ({ value: new Vector3(...c) });
     const ball3 = new Mesh(new SphereGeometry(radius, 36, 26), new ShaderMaterial({
-      uniforms: { ...look, uIris: v(colors.iris), uRing: v(colors.ring), uWhite: v(colors.white), uWide: { value: colors.wide }, uPupil: { value: colors.pupil }, uOpen: this.open },
+      uniforms: { ...look, uIris: v(colors.iris), uRing: v(colors.ring), uWhite: v(colors.white), uWide: { value: colors.wide }, uPupil: { value: colors.pupil }, uShine: { value: colors.shine ?? 1 }, uOpen: this.open },
       transparent: true, premultipliedAlpha: true,
       vertexShader: 'varying vec3 vL, vN, vWorld; void main() { vL = normalize(position); vec4 w = modelMatrix * vec4(position, 1.0); vWorld = w.xyz; vN = normalize(mat3(modelMatrix) * normal); gl_Position = projectionMatrix * viewMatrix * w; }',
       fragmentShader: `
-        varying vec3 vL, vN, vWorld; uniform vec3 uIris, uRing, uWhite; uniform float uWide, uPupil, uOpen;
+        varying vec3 vL, vN, vWorld; uniform vec3 uIris, uRing, uWhite; uniform float uWide, uPupil, uOpen, uShine;
         ${common}
         void main() {
           vec3 l = normalize(vL), n = normalize(vN); float r = acos(clamp(l.z, -1.0, 1.0)), turn = atan(l.y, l.x), pupil = uPupil * (0.88 + 0.2 * uOpen);
@@ -206,7 +248,7 @@ export class Eye {
           // The shadow of the lid, then the wet highlights on top.
           c *= mix(0.45, 1.0, smoothstep(0.75, 0.05, n.y));
           float a = max(0.0, dot(n, normalize(vec3(-0.36, 0.46, 0.82)))), b = max(0.0, dot(n, normalize(vec3(0.4, -0.3, 0.86))));
-          c += vec3(1.0) * smoothstep(0.972, 0.984, a) * 0.95 + vec3(0.7, 1.0, 0.95) * smoothstep(0.985, 0.993, b) * 0.45;
+          c += vec3(1.0) * smoothstep(1.0 - 0.028 * uShine, 1.0 - 0.016 * uShine, a) * 0.95 + vec3(0.7, 1.0, 0.95) * smoothstep(1.0 - 0.015 * uShine, 1.0 - 0.007 * uShine, b) * 0.45 * uShine;
           c += ${TURQ} * pow(1.0 - clamp(n.z, 0.0, 1.0), 3.0) * 0.35 * uRim;
           gl_FragColor = finish(c, 1.0, vWorld);
         }`,
@@ -264,7 +306,7 @@ export function makeMotes(look: BodyLook, count: number) {
       root.updateMatrixWorld(true);
       back.copy(root.matrixWorld).invert();
       const parts: Mesh[] = [];
-      root.traverse((o) => { if (o instanceof Mesh && o.geometry instanceof InstancedBufferGeometry) parts.push(o); });
+      root.traverse((o) => { if (o instanceof Mesh && o.geometry.attributes.aColor) parts.push(o); });
       if (!parts.length) return;
       for (let i = 0; i < count; i++) {
         const m = parts[Math.floor(Math.random() * parts.length)]!, p = m.geometry.attributes.position as BufferAttribute;

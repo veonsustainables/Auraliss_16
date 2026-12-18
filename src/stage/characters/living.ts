@@ -1,7 +1,7 @@
 /** What Ayam and Zyren have in common: they notice things, they arrive in motes of light, and nothing they do repeats exactly. */
 import { Group, Vector3 } from 'three';
 import { Actor, type View } from '../actor';
-import { clamp, follow, wander } from '../robots/motion';
+import { clamp, follow, wander } from '../shared/motion';
 import { mood, watching, type ActorName, type Direction } from '../score';
 import { makeMotes, type BodyLook } from './fur';
 
@@ -19,13 +19,15 @@ export class Whim {
 
 /** Blinks: quick to close, slower to open, sometimes two in a row. */
 export class Blink {
-  private whim = new Whim(2, 6);
+  private whim: Whim;
   private start = -9;
   private again = 0;
   private slow = 1;
-  now(t: number, slow = 1) { this.start = t; this.slow = slow; this.again = Math.random() < 0.22 ? t + 0.3 * slow : 0; }
+  /** `calm`: 1 is usual. Higher blinks less often and more slowly. */
+  constructor(private calm = 1) { this.whim = new Whim(2 * calm, 6 * calm); }
+  now(t: number, slow = this.calm) { this.start = t; this.slow = slow; this.again = Math.random() < 0.22 ? t + 0.3 * slow : 0; }
   at(t: number) {
-    if (this.whim.due(t)) this.now(t, Math.random() < 0.14 ? 2.6 : between(0.9, 1.15));
+    if (this.whim.due(t)) this.now(t, (Math.random() < 0.14 ? 2.6 : between(0.9, 1.15)) * this.calm);
     if (this.again && t > this.again) { this.start = this.again; this.again = 0; }
     const k = (t - this.start) / this.slow;
     return k < 0.075 ? ramp(0, 0.075, k) : k < 0.11 ? 1 : 1 - ramp(0.11, 0.29, k);
@@ -76,13 +78,15 @@ export abstract class Living extends Actor {
     if (mood.dark > this.lastDark + 0.004 && mood.dark > 0.05) this.gone = true;
     this.lastDark = mood.dark;
     if (this.gone) this.here = Math.max(0, this.here - dt / 0.5);
+    else if ((ask.away ?? 0) > 0.5) this.here = Math.max(0, this.here - dt / 0.9);
     else if (mood.dark < 0.6) this.here = Math.min(1, this.here + dt / 1.7);
     u.uGather.value = this.here;
     this.motes.points.visible = this.here < 0.999;
     u.uKey.value += (clamp(0.5 + air.key * 0.5, 0.7, 1.15) - u.uKey.value) * follow(3, dt);
     u.uRim.value += (air.rim * (ask.light ?? 1) - u.uRim.value) * follow(3, dt);
-    const dx = air.auraX * W * 0.5 - this.spot.x, dy = air.auraY * H - (this.floor + this.height * this.scale * 0.6), far = Math.hypot(dx, dy) || 1;
-    u.uFrom.value.set((dx / far) * 0.8, (dy / far) * 0.5 + 0.35, -0.55).normalize();
+    // The edge light comes from one side, the same for both of them, and leans a little toward the aura of the section.
+    const dy = air.auraY * H - (this.floor + this.height * this.scale * 0.6), lean = clamp((air.auraX * W * 0.5 - this.spot.x) / (W * 0.5), -1, 1);
+    u.uFrom.value.set(0.86 + lean * 0.12, 0.26 + clamp(dy / H) * 0.2, -0.42).normalize();
     // A strand is never thinner than about two drawn pixels.
     u.uStrand.value = 0.0056 * Math.max(1, 1.9 / (0.0056 * this.scale * view.ratio));
   }

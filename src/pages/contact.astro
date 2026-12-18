@@ -15,7 +15,7 @@ const f = contact.fields;
       <!-- They watch the field you are filling in, and answer when you send. -->
       <div class="pair">
         <Mark actor="zyren" class="zyren" enter="descend" ask={{ yaw: 26, open: 0 }} describe />
-        <Mark actor="ayam" class="ayam" ask={{ yaw: 44, sit: 1, ears: 0.8 }} describe />
+        <Mark actor="ayam" class="ayam" ask={{ yaw: 36, pose: 'cross' }} describe />
       </div>
     </div>
 
@@ -60,7 +60,7 @@ const f = contact.fields;
   .summary { font-size: var(--size-lead); line-height: 1.45; color: var(--text-soft); max-width: 26rem; }
   .pair { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: end; }
   .zyren { height: min(52svh, 42rem); margin-bottom: 2svh; }
-  .ayam { height: min(29svh, 24rem); }
+  .ayam { height: min(40svh, 33rem); }
   .desk { padding: calc(var(--header-h) + var(--s5)) 0 var(--s7); display: grid; gap: var(--s5); align-content: start; }
   dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); font-size: var(--size-small); }
   dt { color: var(--turquoise); }

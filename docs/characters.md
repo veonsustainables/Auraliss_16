@@ -2,12 +2,12 @@
 
 Both are original living creatures, made in code. There is no picture, model file or outside artwork behind them.
 
-- **Ayam** is a small, soft creature in cream and cocoa, with big ears, a ringed tail and a turquoise scarf. He carries a wrench and a small device with a hologram.
+- **Ayam** is the lead engineer: a tall silver wolf in a long dark work coat with turquoise seams, heavy boots and gloves. A device on his wrist shows live readings. Until v2.2 he was a small cream-coloured creature, which looked childish.
 - **Zyren** is a white moth spirit with a deep soft collar, feathered antennae and large sea-green wings that fold like a cloak.
 
 ## What felt mechanical in the frozen version
 
-The stand-ins were a black four-legged machine and a white one with blades.
+The first stand-ins were two machines, a black one on four legs and a white one with blades.
 
 | Where | What felt mechanical |
 |---|---|
@@ -23,16 +23,20 @@ The stand-ins were a black four-legged machine and a white one with blades.
 
 | | Ayam | Zyren |
 |---|---|---|
-| **Gaze** | Eyes jump first, the head follows with a small swing, the shoulders come last. | Eyes jump, then the head turns in one short movement and holds still before it moves again. |
-| **They look at** | The cursor when it moves, now and then the heading you are reading, each other, his own hologram. | The cursor when it moves, now and then the heading you are reading, each other. |
-| **Blinks** | Real lids, every 2 to 6 seconds, sometimes twice, sometimes slowly. | The same, on her own clock, and sometimes with a turn of the head. |
-| **Small life** | Each ear flicks on its own. A head tilt that lasts a moment. Weight from one foot to the other. A scratch behind the ear. | Her fur ruffles in a short shake, the antennae twitch, the folded hands settle. |
-| **Follow-through** | Eleven links of tail pass each movement on, later and wider. Ears, scarf and fur swing after the body. | Wing tips and the long tails arrive after the wings. The two wings are never quite in step. |
-| **Signature** | He twirls the wrench, with a wind-up and a small swing at the end. | Wings open with a spring and close slowly, until they hang like a cloak. |
-| **Movement** | Real steps: each foot stays where it stands. He crouches, sits, hops. | She hovers on a soft, uneven wing beat, leans into a glide, sinks a little when she arrives. |
+| **Gaze** | Eyes first, then the head, slowly and without a swing. The shoulders come last. | Eyes jump, then the head turns in one short movement and holds still before it moves again. |
+| **They look at** | The cursor when it moves, then back to the data, the heading you are reading, or Zyren. | The cursor when it moves, now and then the heading you are reading, each other. |
+| **Blinks** | Real lids, slowly, and not often. | Real lids, every 2 to 6 seconds, sometimes twice, and sometimes with a turn of the head. |
+| **Small life** | Deep, even breath. One ear flicks, rarely. Weight from one foot to the other. | Her fur ruffles in a short shake, the antennae twitch, the folded hands settle. |
+| **Follow-through** | One slow sweep of the tail. The coat follows the legs, a little late. | Wing tips and the long tails arrive after the wings. The two wings are never quite in step. |
+| **Signature** | One firm nod. It is the only gesture he makes. | Wings open with a spring and close slowly, until they hang like a cloak. |
+| **Movement** | A slow stride: each foot stays where it stands. He folds his arms, checks a sensor, points, reads the data, kneels, and sits on his equipment case. | She hovers on a soft, uneven wing beat, leans into a glide, sinks a little when she arrives. |
 | **Entrance and exit** | Motes of light gather into him and he walks to his place. On leaving the page he turns back into light. | She glides down out of the light with wide wings. On leaving, the same light. |
 
-The hologram is a turning wireframe above Ayam's device only. On Digital Twin he watches the light scan the machine, hops when the twin appears, and ducks when you push the twin too far.
+The hologram is a panel of live readings above Ayam's wrist only. On Digital Twin he watches the data build the twin, and folds his arms when you push it too far.
+
+## The shared light
+
+Both have the same grade since v2.2: less colour, more contrast, deeper shadows that darken toward the feet, and one turquoise rim light, always from the right. Ayam stands in a pool of light and is seen from slightly below. The grade is the function `grade()` in `fur.ts`.
 
 With reduced motion, or without WebGL, both are still pictures with a gentle fade.
 

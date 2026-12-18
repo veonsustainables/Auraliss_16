@@ -1,0 +1,75 @@
+---
+/**
+ * Factory Automation, main sequence: from machine to dashboard. The words are in the page and scroll past;
+ * this picture stays, and src/motion/sequences/factory.ts moves a camera through it.
+ */
+import '../../styles/sequences.css';
+import Device from './Device.astro';
+import Mark from '../Mark.astro';
+import Rig from './Rig.astro';
+import { journey as j } from '../../data/factory';
+import { plot } from '../../lib/live';
+---
+
+<div class="journey" data-seq="journey" role="img" aria-label={`${j.steps.map((s) => s.title).join('. ')}.`}>
+  <svg class="world" viewBox="0 0 700 700" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+    <g data-camera>
+      <g data-rig><Rig /></g>
+      <path class="trace r-line" data-stream d="M485 130H760"></path>
+      <g data-packets>{Array.from({ length: 7 }, () => <rect class="packet" x="-5" y="-5" width="10" height="10" rx="3" opacity="0"></rect>)}</g>
+      <g class="software" data-software>
+        <rect class="r-box" x="760" y="10" width="580" height="430" rx="10"></rect>
+        <path class="r-fine" d="M760 58H1340M930 58V440M930 290H1340"></path>
+        <text class="r-text" x="780" y="41">{j.software}</text>
+        <text class="r-text s-soft" x="780" y="86">{j.incoming}</text><text class="r-text s-soft" x="950" y="86">{j.trends}</text><text class="r-text s-soft" x="950" y="318">{j.alerts}</text>
+        {Array.from({ length: 9 }, (_, i) => <g data-raw={i} transform={`translate(780 ${106 + i * 36})`}><rect class="s-raw" width="130" height="22" rx="5"></rect><circle class="s-dot" cx="13" cy="11" r="4"></circle><rect class="s-bar" x="26" y="8" width={44 + ((i * 37) % 48)} height="6" rx="3"></rect></g>)}
+        {(['calm', 'busy'] as const).map((kind, i) => <svg x="950" y={98 + i * 92} width="370" height="80" viewBox="0 0 300 100" preserveAspectRatio="none"><path class="s-area" data-live={kind} data-fill d={plot(kind, i * 3, { fill: true, n: 60 })}></path><path class="trace" data-live={kind} data-trend d={plot(kind, i * 3, { n: 60 })}></path></svg>)}
+        {[j.allGood, j.look].map((t, i) => <g data-note={i} transform={`translate(950 ${332 + i * 48})`}><rect class:list={['s-note', { 's-note--on': i }]} width="370" height="38" rx="7"></rect><circle class="s-dot" cx="19" cy="19" r="5"></circle><text class:list={['r-text', { 's-dark': i }]} x="36" y="24">{t}</text></g>)}
+      </g>
+    </g>
+  </svg>
+  <Mark actor="ayam" class="lead" ask={{ yaw: 34, look: '[data-rig]', pose: 'cross' }} describe />
+  <div class="front">
+    <Device kind="laptop" class="web" view={0} data-from="laptop" />
+    <Device kind="phone" class="app" view={3} data-from="phone" />
+  </div>
+</div>
+
+<style>
+  .journey { position: relative; height: 100%; width: 100%; }
+  .world { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+  .packet { fill: var(--white); }
+  .software { --u: 1.3; }
+  .s-soft { fill: var(--turquoise-25); opacity: 0.75; }
+  .s-raw { fill: rgb(44 221 203 / 0.1); }
+  .s-bar { fill: rgb(255 255 255 / 0.4); }
+  .s-dot { fill: var(--turquoise); }
+  .s-area { fill: rgb(44 221 203 / 0.14); }
+  .s-note { fill: rgb(44 221 203 / 0.1); }
+  .s-note--on { fill: var(--white); }
+  .s-dark { fill: var(--black); }
+  .lead { position: absolute !important; left: -1%; bottom: 13svh; width: 27%; height: 60svh; }
+  .front { position: absolute; inset: 0; pointer-events: none; }
+  .web { position: absolute !important; left: 4%; top: 50%; width: 80%; translate: 0 -56%; }
+  .app { position: absolute !important; right: 1%; bottom: 13svh; width: 23%; }
+  /* Without motion the three stages stand below each other. */
+  :global(html[data-motion='reduce']) .journey, :global(html:not(.js)) .journey { height: auto; display: grid; gap: var(--s4); }
+  :global(html[data-motion='reduce']) .world, :global(html:not(.js)) .world, :global(html[data-motion='reduce']) .front, :global(html:not(.js)) .front { position: relative; height: auto; }
+  :global(html[data-motion='reduce']) .front, :global(html:not(.js)) .front { aspect-ratio: 1.35; }
+  /* Both fit on one screen, clear of the header. */
+  @media (min-width: 54.01rem), (min-aspect-ratio: 1/1) and (min-width: 36.01rem) {
+    :global(html[data-motion='reduce']) .journey, :global(html:not(.js)) .journey { padding-top: 5.5rem; justify-items: center; }
+    :global(html[data-motion='reduce']) .world, :global(html:not(.js)) .world { height: 48svh; }
+    :global(html[data-motion='reduce']) .front, :global(html:not(.js)) .front { width: auto; height: 34svh; }
+  }
+  :global(html[data-motion='reduce']) :is([data-software], [data-stream], .lead), :global(html:not(.js)) :is([data-software], [data-stream], .lead) { display: none; }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+    .lead { display: none; }
+    .web { left: 3%; width: 82%; }
+    .app { width: 25%; bottom: 4%; right: 2%; }
+    /* Only the newest sensor carries its name, so nothing overlaps. */
+    .journey :global(.r-name) { opacity: 0; transition: opacity 0.3s; }
+    .journey :global([data-sensor][data-new] .r-name) { opacity: 1; }
+    :global(html[data-motion='reduce']) .journey :global(.r-name) { opacity: 1; }
+  }
+</style>

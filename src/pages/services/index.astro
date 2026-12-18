@@ -5,6 +5,7 @@ import Closing from '../../components/Closing.astro';
 import Mark from '../../components/Mark.astro';
 import Layers from '../../components/seq/Layers.astro';
 import Throughput from '../../components/seq/Throughput.astro';
+import Glyph from '../../components/factory/Glyph.astro';
 import { pages } from '../../data/pages';
 import { services } from '../../data/services';
 const rows = [services.automation, services.twin];
@@ -26,6 +27,7 @@ const rows = [services.automation, services.twin];
 
   {rows.map((row, i) => (
     <section class:list={['section', 'service', { 'service--flip': i }]} data-ground={i ? undefined : 'light'} data-scene={i ? 'silk' : 'day'}>
+      {!i && <div class="sign"><Glyph /></div>}
       <h2 class="huge" data-reveal data-quiet>{row.title}</h2>
       <div class="about">
         <p class="lead" data-rise>{row.text}</p>
@@ -57,6 +59,8 @@ const rows = [services.automation, services.twin];
   .both > :global(.mark) { position: absolute; inset: 0; }
   .service { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: var(--s6); align-items: end; min-height: 110svh; align-content: center; }
   .service h2 { max-width: 8ch; }
+  /* Outside the flow, so the card keeps its layout. */
+  .sign { position: absolute; left: var(--gutter); top: var(--space-section); }
   .service--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
   .service--flip h2 { order: 2; justify-self: end; }
   .about { display: grid; gap: var(--s5); justify-items: start; }
@@ -70,5 +74,6 @@ const rows = [services.automation, services.twin];
     .service, .service--flip { grid-template-columns: minmax(0, 1fr); min-height: 0; gap: var(--s5); }
     .service--flip h2 { order: 0; justify-self: start; }
     .service h2 { font-size: min(14.5vw, 10svh); }
+    .sign { top: calc(var(--space-section) - 5.5rem); }
   }
 </style>

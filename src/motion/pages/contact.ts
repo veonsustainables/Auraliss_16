@@ -6,8 +6,8 @@ export default function contact() {
   const enter = (event: FocusEvent) => watch((event.target as Element).closest('[data-field]'));
   const leave = () => watch(null);
   const checked = (event: Event) => {
-    if ((event as CustomEvent<boolean>).detail) { cue('zyren', 'flare'); cue('ayam', 'hop'); leave(); }
-    else { cue('zyren', 'nod'); cue('ayam', 'perk'); }
+    if ((event as CustomEvent<boolean>).detail) { cue('zyren', 'flare'); cue('ayam', 'nod'); leave(); }
+    else { cue('zyren', 'nod'); cue('ayam', 'blink'); }
   };
   form.addEventListener('focusin', enter);
   form.addEventListener('focusout', leave);

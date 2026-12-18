@@ -2,7 +2,7 @@
  * The link between pages and the stage. Pages describe what they want in plain values, the stage reads them.
  * Nothing here loads Three.js, so pages work the same when the stage is off.
  */
-export type ActorName = 'zyren' | 'ayam' | 'motor' | 'twin' | 'cell' | 'kiln' | 'murmur';
+export type ActorName = 'zyren' | 'ayam' | 'motor' | 'twin' | 'kiln' | 'murmur';
 
 /** What a scene asks of an actor. Every value eases toward its target, so it can change at any time. */
 export interface Direction {
@@ -14,6 +14,10 @@ export interface Direction {
   look?: string;
   /** Brings the actor closer. 1 is the size of the mark. The face stays in the middle of the mark. */
   zoom?: number;
+  /** How Ayam stands: stand, cross (arms crossed), check (a hand on a sensor), point, read (his display). */
+  pose?: 'stand' | 'cross' | 'check' | 'point' | 'read';
+  /** 1: the character has become light and left the stage. */
+  away?: number;
   /** Characters. */
   open?: number; pitch?: number; sit?: number; crouch?: number; tilt?: number; ears?: number; light?: number; pace?: number;
   /** Machines and agents: how far apart, how far built, which step, how fast. */
@@ -30,7 +34,7 @@ const live = new Map<ActorName, Direction>();
 export const direct = (who: ActorName, direction: Direction) => { live.set(who, { ...live.get(who), ...direction }); };
 export const directionOf = (who: ActorName) => live.get(who);
 
-/** Short performances: blink, flare, nod, hop. */
+/** Short performances: blink and nod for both, flare and ruffle for Zyren. */
 type Cue = { who: ActorName; act: string };
 const cues: Cue[] = [];
 export const cue = (who: ActorName, act: string) => { if (cues.length < 12) cues.push({ who, act }); };

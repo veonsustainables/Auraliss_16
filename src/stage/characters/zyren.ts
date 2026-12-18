@@ -1,7 +1,7 @@
 /** Zyren, the overview: a white moth spirit, calm and exact, with a soft collar and wings that fold like a cloak. Sizes are metres. */
 import { CanvasTexture, DoubleSide, Group, LinearFilter, LinearMipmapLinearFilter, Mesh, PlaneGeometry, ShaderMaterial, SRGBColorSpace, Vector3 } from 'three';
 import type { View } from '../actor';
-import { clamp, follow, mix, Spring, wander } from '../robots/motion';
+import { clamp, follow, mix, Spring, wander } from '../shared/motion';
 import type { Direction } from '../score';
 import { ball, blend, common, Eye, fur, limb, makeLook, melt, press, TURQ, type BodyLook, type V3 } from './fur';
 import { between, Blink, Living, ramp, Whim } from './living';

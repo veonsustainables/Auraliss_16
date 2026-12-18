@@ -1,0 +1,52 @@
+---
+/**
+ * An ordinary machine that a factory already has: a pump with its motor, a tank and pipes, as a clean drawing.
+ * It is a group for use inside an <svg>, 640 wide and 390 high. Sensors sit on the points in `spots`.
+ */
+---
+
+<g class="machine-drawing">
+  <path class="m-ground" d="M0 390H640"></path>
+  <!-- Tank -->
+  <path class="m-body" d="M30 128C30 98 150 98 150 128V338C150 356 30 356 30 338Z"></path>
+  <clipPath id="tank-inside"><path d="M34 130C34 104 146 104 146 130V336C146 351 34 351 34 336Z"></path></clipPath>
+  <g clip-path="url(#tank-inside)"><rect class="m-level" data-level x="30" y="226" width="120" height="140"></rect></g>
+  <path class="m-line" d="M30 128C30 142 150 142 150 128M44 350V390M136 350V390M36 390H56M124 390H144"></path>
+  <!-- Pipes -->
+  <path class="m-pipe" d="M150 300H246M290 246V104Q290 90 304 90H640"></path>
+  <path class="m-pipe-in" d="M150 300H246M290 246V104Q290 90 304 90H640"></path>
+  <path class="m-flow" data-flow d="M150 300H246M290 246V104Q290 90 304 90H640"></path>
+  <path class="m-line" d="M168 284V316M176 284V316M276 240H304M276 232H304M584 74V106M592 74V106"></path>
+  <!-- Valve -->
+  <path class="m-body" d="M276 176L304 204H276L304 176Z"></path><path class="m-line" d="M304 190H326M326 176V204"></path>
+  <!-- Pump -->
+  <circle class="m-body" cx="290" cy="296" r="52"></circle><circle class="m-line" cx="290" cy="296" r="34"></circle>
+  <g class="m-wheel" data-wheel><path class="m-line" d="M290 268C300 278 300 286 290 296C280 286 280 278 290 268ZM314 310C300 314 294 308 290 296C303 292 310 298 314 310ZM266 310C270 298 277 292 290 296C286 308 280 314 266 310Z"></path></g>
+  <circle class="m-dot" cx="290" cy="296" r="4"></circle>
+  <!-- Coupling guard -->
+  <path class="m-body" d="M342 276H392V316H342Z"></path><path class="m-line" d="M352 276V316M362 276V316M372 276V316M382 276V316"></path>
+  <!-- Motor -->
+  <path class="m-body" d="M404 238H556Q566 238 566 248V344Q566 354 556 354H404Q392 354 392 342V250Q392 238 404 238Z"></path>
+  <path class="m-line" d="M412 254H548M412 268H548M412 282H548M412 296H548M412 310H548M412 324H548M412 338H548"></path>
+  <path class="m-body" d="M566 250H584Q592 250 592 258V334Q592 342 584 342H566Z"></path><path class="m-line" d="M574 262V330M582 262V330"></path>
+  <path class="m-body" d="M446 204H500V238H446Z"></path><path class="m-line" d="M454 212H492V230H454Z"></path>
+  <!-- Frame -->
+  <path class="m-body" d="M228 362H604V376H228Z"></path><path class="m-line" d="M246 376V390M586 376V390M420 354V362M540 354V362M272 344L262 362M308 344L318 362"></path>
+</g>
+
+<style is:global>
+  .machine-drawing :is(.m-body, .m-line, .m-pipe, .m-pipe-in, .m-flow, .m-ground) { vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+  .m-body { fill: rgb(6 24 23 / 0.92); stroke: var(--white); stroke-width: 1.75; }
+  .m-line { fill: none; stroke: rgb(255 255 255 / 0.5); stroke-width: 1.1; }
+  .m-ground { stroke: var(--line); stroke-width: 1; }
+  .m-pipe { fill: none; stroke: var(--white); stroke-width: 19; vector-effect: none !important; }
+  .m-pipe-in { fill: none; stroke: rgb(4 18 17); stroke-width: 16; vector-effect: none !important; stroke-linecap: butt !important; }
+  .m-flow { fill: none; stroke: rgb(44 221 203 / 0.65); stroke-width: 3; stroke-dasharray: 1 26; vector-effect: none !important; }
+  .m-level { fill: rgb(44 221 203 / 0.26); }
+  .m-dot { fill: var(--white); }
+  .m-wheel { transform-origin: 290px 296px; }
+  html:not([data-motion='reduce']) [data-alive] .m-flow { animation: m-flow 1.6s linear infinite; }
+  html:not([data-motion='reduce']) [data-alive] .m-wheel { animation: m-turn 5s linear infinite; }
+  @keyframes m-flow { to { stroke-dashoffset: -27; } }
+  @keyframes m-turn { to { rotate: 360deg; } }
+</style>

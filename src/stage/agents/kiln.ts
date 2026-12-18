@@ -3,8 +3,8 @@ import { Euler, Group, IcosahedronGeometry, InstancedMesh, Matrix4, Mesh, Quater
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
 import { Actor, type View } from '../actor';
 import { openTo } from '../machines/parts';
-import { makeSurroundings, palette } from '../robots/materials';
-import { clamp, follow, mix, Spring, wander } from '../robots/motion';
+import { makeSurroundings, palette } from '../shared/materials';
+import { clamp, follow, mix, Spring, wander } from '../shared/motion';
 import type { Direction } from '../score';
 
 const COUNT = 125, GAP = 0.212;

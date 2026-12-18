@@ -1,4 +1,6 @@
-/** DRAFT copy for the top of each page. Replace any line freely. */
+/** DRAFT copy for the top of each page. Replace any line freely. The Factory Automation headline has three options, in src/data/factory.ts. */
+import { headline } from './factory';
+
 export interface PageCopy {
   title: string;
   headline: string;
@@ -12,22 +14,22 @@ export const pages = define({
     title: 'AURALISS',
     headline: 'From factory floor to final decision',
     summary:
-      'We automate factories and build digital twins of the machines inside them.',
+      'Live data from the machines you already own, and digital twins built from it.',
   },
   services: {
     title: 'Services',
     headline: 'One factory, two ways to improve it',
-    summary: 'Automate the work on the floor, or copy the floor into software and test your changes there first.',
+    summary: 'See your machines live on your phone, or copy them into software and test changes there first.',
   },
   factoryAutomation: {
     title: 'Factory Automation',
-    headline: 'Every station, working as one line',
-    summary: 'We connect your machines, robots and controls so that work moves from one station to the next without waiting.',
+    headline,
+    summary: 'We fit sensors to your machines and send what they read to a mobile app and a web dashboard. Nothing is replaced.',
   },
   digitalTwin: {
     title: 'Digital Twin',
     headline: 'Try it on the twin before the machine',
-    summary: 'A digital twin is a working copy of your equipment in software. Change it, break it and learn from it safely.',
+    summary: 'A digital twin is a copy of your equipment, fed by its live data. Change it, break it and learn from it safely.',
   },
   products: {
     title: 'Products',
@@ -37,7 +39,7 @@ export const pages = define({
   ayam: {
     title: 'Ayam',
     headline: 'Ayam',
-    summary: 'AI Super Engineer. He walks the floor, looks closely, and does not stop at the first answer.',
+    summary: 'AI Super Engineer. He leads on engineering, looks closely, and does not stop at the first answer.',
   },
   zyren: {
     title: 'Zyren',
@@ -57,7 +59,7 @@ export const pages = define({
   blog: {
     title: 'Blog',
     headline: 'Notes from the work',
-    summary: 'Short, plain articles about automation, digital twins and the people who use them.',
+    summary: 'Short, plain articles about live machine data, digital twins and the people who use them.',
   },
   contact: {
     title: 'Contact',

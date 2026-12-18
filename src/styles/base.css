@@ -87,7 +87,7 @@ html.js:not([data-motion='reduce']) :is([data-reveal], [data-rise]) { opacity: 0
 [data-ground] { color: var(--text); }
 html:not(.stage-on) [data-ground] { background: var(--ground); }
 
-/* Room for the robots and machines. The stage draws them; the picture shows only without it. */
+/* Room for the characters and machines. The stage draws them; the picture shows only without it. */
 .mark { position: relative; min-width: 0; pointer-events: none; }
 .mark img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; object-position: bottom; }
 html.stage-on .mark img, html.stage-wait .mark img { display: none; }

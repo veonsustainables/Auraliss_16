@@ -18,7 +18,7 @@ const { ayam, zyren } = products;
   </section>
 
   <section class="meet" data-scene="studioLeft">
-    <Mark actor="ayam" class="ayam" enter="walk-left" ask={{ yaw: 34, ears: 0.9, pace: 0.8 }} describe />
+    <Mark actor="ayam" class="ayam" enter="walk-left" ask={{ yaw: 30, pose: 'read', pace: 0.9 }} describe />
     <div class="words">
       <h2 class="name" data-reveal="0.5">{ayam.name}</h2>
       <p class="role" data-rise="0.7">{ayam.role}</p>
@@ -34,7 +34,7 @@ const { ayam, zyren } = products;
       <p class="lead" data-rise="0.8">{zyren.text}</p>
       <div data-rise="0.95"><a class="button button--line" href={link(zyren.href)}>{zyren.label}</a></div>
     </div>
-    <Mark actor="zyren" class="zyren" enter="descend" ask={{ yaw: -20 }} describe />
+    <Mark actor="zyren" class="zyren" enter="descend" ask={{ yaw: -20, open: 0.5, pitch: 10, look: 'other' }} describe />
   </section>
 
   <section class="section gap" data-scene="still"><h2 class="title" data-reveal>{products.pairTitle}</h2></section>
@@ -42,9 +42,9 @@ const { ayam, zyren } = products;
   <section class="shot pair" data-scene="studio">
     <div class="shot__view"><div class="shot__hold" data-hold>
       <Mark actor="zyren" class="both-z" ask={{ yaw: -18 }} />
-      <Mark actor="ayam" class="both-a" enter="walk-right" ask={{ yaw: -30 }} />
+      <Mark actor="ayam" class="both-a" enter="walk-right" ask={{ yaw: -30, pose: 'cross' }} />
     </div></div>
-    <ol class="shot__text" data-steps>
+    <ol class="shot__text" data-steps data-lazy>
       {products.pair.map((row) => (
         <li class="step" data-cue={JSON.stringify(row.cue)}><h3>{row.task}</h3><p class="lead">{row.ayam}</p><p class="lead">{row.zyren}</p></li>
       ))}
@@ -62,7 +62,7 @@ const { ayam, zyren } = products;
   .open h1 { max-width: 9ch; }
   .meet { position: relative; min-height: 130svh; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: var(--s5); align-items: center; padding: var(--s7) var(--gutter); }
   .meet--right { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
-  .ayam { height: min(78svh, 58rem); }
+  .ayam { height: min(82svh, 64rem); margin-top: 5svh; }
   .zyren { height: min(92svh, 70rem); }
   .words { display: grid; gap: var(--s3); justify-items: start; }
   .name { font-size: min(calc(var(--size-hero) * 1.15), 19svh); line-height: 0.92; letter-spacing: -0.045em; margin-left: -0.04em; }
@@ -71,17 +71,17 @@ const { ayam, zyren } = products;
   .gap { padding-bottom: var(--s6); }
   .shot__hold { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); align-items: end; padding-bottom: 11svh; }
   .both-z { grid-area: 1 / 1 / 2 / 3; width: 80%; height: min(70svh, 56rem); margin-bottom: 3svh; }
-  .both-a { grid-area: 1 / 2 / 2 / 3; justify-self: end; width: 70%; height: min(40svh, 32rem); }
+  .both-a { grid-area: 1 / 2 / 2 / 3; justify-self: end; width: 70%; height: min(52svh, 42rem); }
   .step h3 { font-size: var(--size-title); max-width: 12ch; }
   .pair .lead { max-width: 24rem; }
   @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
     .open { min-height: 92svh; }
     .meet, .meet--right { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 112svh; }
-    .ayam { height: 40svh; }
+    .ayam { height: 42svh; margin-top: 0; }
     .zyren { height: 52svh; order: -1; }
     .name { font-size: min(22vw, 12svh); }
     .shot__hold { align-items: start; padding: calc(var(--header-h) + 1svh) var(--gutter) 0; }
     .both-z { height: 44svh; margin: 0; }
-    .both-a { height: 25svh; margin-top: 21svh; }
+    .both-a { height: 30svh; margin-top: 16svh; }
   }
 </style>

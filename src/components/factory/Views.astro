@@ -1,0 +1,40 @@
+---
+/** Factory Automation: phone and laptop turn in space, and the scroll leafs through the four views. */
+import '../../styles/sequences.css';
+import Device from './Device.astro';
+import { dashboards as d } from '../../data/factory';
+---
+
+<section class="seq views" data-scene="studio" data-air='{"auraX":0.35,"floor":0}' data-seq="views">
+  <div class="seq__hold">
+    <div class="words">
+      <h2>{d.title}</h2>
+      <ol>{d.views.map((v, i) => <li data-active={i === 0 ? '' : undefined}><h3>{v.name}</h3><p>{v.text}</p></li>)}</ol>
+      <p class="seq__note">{d.demo}</p>
+    </div>
+    <div class="space"><div class="table"><Device kind="laptop" class="web" view={0} /><Device kind="phone" class="app" view={0} /></div></div>
+  </div>
+</section>
+
+<style>
+  .views { height: 360svh; overflow-x: clip; }
+  .seq__hold { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.5fr); align-items: center; }
+  .words { display: grid; gap: var(--s4); }
+  ol { display: grid; gap: var(--s3); }
+  li { opacity: 0.35; transition: opacity var(--t-ui); }
+  li[data-active] { opacity: 1; }
+  h3 { font-size: var(--size-heading); margin-bottom: var(--s1); }
+  li p { color: var(--text-soft); line-height: 1.4; }
+  .space { perspective: 110rem; }
+  .table { position: relative; transform-style: preserve-3d; transform: rotateX(6deg) rotateY(-16deg); padding: 0 6% 4% 2%; }
+  .web { width: 90%; }
+  .app { position: absolute !important; right: 0; bottom: -4%; width: 23%; transform: translateZ(5rem); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+    .views { height: 280svh; }
+    .seq__hold { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .space { order: -1; }
+    .words { gap: var(--s3); }
+    ol { grid-template-areas: 'one'; } li { grid-area: one; opacity: 0; }
+    :global(html[data-motion='reduce']) ol { grid-template-areas: none; } :global(html[data-motion='reduce']) li { grid-area: auto; opacity: 1; }
+  }
+</style>

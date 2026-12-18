@@ -1,0 +1,105 @@
+---
+/**
+ * An illustrative dashboard in the colours of the site, with four views: production, energy, maintenance, alerts.
+ * `app` is the phone, `web` the laptop. All signals come from src/lib/live.ts. To show your own pictures instead, see the README.
+ */
+import { bar, plot } from '../../lib/live';
+import { dashboards as d } from '../../data/factory';
+interface Props { device: 'web' | 'app'; view?: number }
+const { device, view = 0 } = Astro.props, web = device === 'web';
+const bars = (n: number, seed = 0) => Array.from({ length: n }, (_, i) => bar(i + seed, 3));
+/** Blocks of running time for each machine, as shares of the row. */
+const rows = [[0, 34, 38, 100], [0, 62, 70, 100], [8, 46, 52, 88], [0, 100]];
+---
+
+<div class:list={['dash', `dash--${device}`]} data-dash={view}>
+  <header>
+    <b class="brand">AURALISS</b>
+    {web && <nav>{d.views.map((v, i) => <span data-tab={i} data-active={i === view ? '' : undefined}>{v.name}</span>)}</nav>}
+    <em class="live"><i></i>{d.live}</em>
+  </header>
+
+  <div class="panes">
+    <section data-pane="0" data-active={view === 0 ? '' : undefined}>
+      {!web && <h4>{d.views[0]!.name}</h4>}
+      <div class="box wide"><p>{d.running}</p>
+        {d.machines.map((m, r) => <div class="run"><span>{m}</span><u>{rows[r]!.flatMap((v, i, l) => (i % 2 ? [] : [<i style={`left:${v}%;width:${(l[i + 1] ?? 100) - v}%`}></i>]))}</u></div>)}
+      </div>
+      <div class="box"><p>{d.load}</p><svg class="gauge" viewBox="0 0 120 70"><path class="g-back" d="M14 62A46 46 0 0 1 106 62"></path><path class="g-on" pathLength="100" data-live="arc" data-seed="2" style="stroke-dasharray:58 100" d="M14 62A46 46 0 0 1 106 62"></path><path class="g-pin" data-live="needle" data-seed="2" style="transform:rotate(14deg)" d="M60 62V24"></path></svg></div>
+      <div class="box"><p>{d.output}</p><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="d-fill" data-live="busy" data-fill d={plot('busy', 0, { fill: true, n: 46 })}></path><path class="d-line" data-live="busy" d={plot('busy', 0, { n: 46 })}></path></svg></div>
+    </section>
+
+    <section data-pane="1" data-active={view === 1 ? '' : undefined}>
+      {!web && <h4>{d.views[1]!.name}</h4>}
+      <div class="box wide tall"><p>{d.power}</p><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="d-fill" data-live="calm" data-fill d={plot('calm', 4, { fill: true, n: 46 })}></path><path class="d-line" data-live="calm" d={plot('calm', 4, { n: 46 })}></path><path class="d-line d-line--white" data-live="creep" d={plot('creep', 2, { n: 46 })}></path></svg></div>
+      <div class="box wide"><p>{d.share}</p><div class="bars">{bars(web ? 14 : 9).map((h, i) => <i data-live="bar" data-seed={i} style={`--h:${h.toFixed(2)}`}></i>)}</div></div>
+    </section>
+
+    <section data-pane="2" data-active={view === 2 ? '' : undefined}>
+      {!web && <h4>{d.views[2]!.name}</h4>}
+      <div class="box wide"><p>{d.health}</p>{d.machines.map((m, i) => <div class="health"><span>{m}</span><u><i style={`width:${[88, 46, 74, 92][i]}%`}></i></u><em data-low={i === 1 ? '' : undefined}>{i === 1 ? d.soon : d.good}</em></div>)}</div>
+      <div class="box wide"><p>{d.wear}</p><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="d-limit" d="M0 24H300"></path><path class="d-line" d="M0 82C60 80 92 74 130 66S196 48 214 42"></path><path class="d-line d-line--dash" d="M214 42C240 34 262 28 290 20"></path></svg></div>
+    </section>
+
+    <section data-pane="3" data-active={view === 3 ? '' : undefined}>
+      {!web && <h4>{d.views[3]!.name}</h4>}
+      <div class="box wide alert"><p><i></i>{d.alert}</p><span>{d.alertMore}</span></div>
+      {web && <div class="box wide"><p>{d.vibration}</p><svg viewBox="0 0 300 100" preserveAspectRatio="none"><path class="d-limit" d="M0 26H300"></path><path class="d-line" d={plot('vibration', 2, { n: 150, span: 7, grow: 0.6 })}></path></svg></div>}
+      {d.older.slice(0, web ? 2 : 3).map((o) => <div class="box wide quiet"><p>{o}</p></div>)}
+    </section>
+  </div>
+  <footer>{d.demo}</footer>
+</div>
+
+<style>
+  /* Everything is sized by the width of the screen it is on. */
+  .dash { --u: calc(100cqw / 100); position: absolute; inset: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; gap: calc(var(--u) * 2); padding: calc(var(--u) * 2.4); background: #021110; color: var(--white); font-size: calc(var(--u) * 2.1); line-height: 1.25; text-align: left; user-select: none; }
+  .dash--app { font-size: calc(var(--u) * 5.4); padding: calc(var(--u) * 6); gap: calc(var(--u) * 4); padding-top: calc(var(--u) * 13); }
+  header { display: flex; align-items: center; gap: 2em; }
+  .brand { font-weight: 400; letter-spacing: 0.08em; }
+  nav { display: flex; gap: 1.6em; }
+  nav span { color: var(--turquoise-25); opacity: 0.55; padding-bottom: 0.3em; border-bottom: 1.5px solid transparent; transition: opacity var(--t-ui), border-color var(--t-ui); }
+  nav [data-active] { opacity: 1; border-color: var(--turquoise); }
+  .live { margin-left: auto; font-style: normal; display: inline-flex; align-items: center; gap: 0.5em; color: var(--turquoise); }
+  .live i { width: 0.55em; height: 0.55em; border-radius: 50%; background: var(--turquoise); }
+  html:not([data-motion='reduce']) [data-alive] .live i { animation: pulse 2.4s ease-in-out infinite; }
+  @keyframes pulse { 50% { opacity: 0.25; } }
+  .panes { position: relative; overflow: clip; }
+  section { position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: minmax(0, 1fr); gap: 1em; opacity: 0; transform: translateX(6%); transition: opacity 0.45s, transform var(--t-ui) var(--ease-settle); pointer-events: none; }
+  section[data-active] { opacity: 1; transform: none; }
+  .dash--app section { grid-template-columns: 1fr; grid-auto-rows: auto; align-content: start; }
+  h4 { font-size: 1.5em; font-weight: var(--weight-display); letter-spacing: -0.02em; margin: 0; }
+  .box { display: grid; grid-template-rows: auto minmax(0, 1fr); gap: 0.7em; padding: 1em 1.1em; border-radius: 0.2em 1em 0.2em 1em; background: rgb(44 221 203 / 0.07); box-shadow: inset 0 0 0 1px rgb(44 221 203 / 0.2); min-height: 0; }
+  .wide { grid-column: 1 / -1; }
+  .box p { color: var(--turquoise-25); line-height: 1.2; }
+  .box > svg { width: 100%; height: 100%; min-height: 0; }
+  .dash--app .box > svg { height: 5.4em; }
+  .dash--app .tall > svg { height: 8em; }
+  .dash--app .box { grid-template-rows: none; grid-auto-rows: auto; }
+  .run, .health { display: grid; grid-template-columns: 6.4em 1fr; align-items: center; gap: 0.8em; }
+  .dash--web section[data-pane='0'] .wide, .dash--web section[data-pane='2'] .wide:first-child { grid-template-rows: auto repeat(4, minmax(0, 1fr)); gap: 0.35em; }
+  .run u, .health u { position: relative; height: 0.85em; border-radius: 2px; background: rgb(255 255 255 / 0.07); text-decoration: none; overflow: clip; }
+  .run i { position: absolute; top: 0; bottom: 0; background: var(--turquoise); opacity: 0.8; border-radius: 2px; }
+  .health { grid-template-columns: 6.4em 1fr 4.4em; }
+  .health u i { position: absolute; inset: 0 auto 0 0; background: var(--turquoise); opacity: 0.8; }
+  .health em { font-style: normal; color: var(--turquoise); }
+  .health em[data-low] { color: var(--white); }
+  .gauge { display: block; }
+  .g-back { fill: none; stroke: rgb(255 255 255 / 0.12); stroke-width: 9; }
+  .g-on { fill: none; stroke: var(--turquoise); stroke-width: 9; }
+  .g-pin { fill: none; stroke: var(--white); stroke-width: 3; stroke-linecap: round; transform-origin: 60px 62px; }
+  .d-line { fill: none; stroke: var(--turquoise); stroke-width: 1.75; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+  .d-line--white { stroke: rgb(255 255 255 / 0.75); }
+  .d-line--dash { stroke: var(--white); stroke-dasharray: 4 4; }
+  .d-fill { fill: rgb(44 221 203 / 0.16); }
+  .d-limit { fill: none; stroke: rgb(255 255 255 / 0.55); stroke-width: 1; stroke-dasharray: 5 5; vector-effect: non-scaling-stroke; }
+  .bars { display: flex; align-items: end; gap: 3%; min-height: 4.6em; }
+  .bars i { flex: 1; height: 100%; border-radius: 2px 2px 0 0; background: linear-gradient(var(--turquoise), rgb(44 221 203 / 0.35)); transform: scaleY(var(--h)); transform-origin: bottom; }
+  .alert { background: var(--white); box-shadow: 0 0 2.5em rgb(44 221 203 / 0.45); align-content: start; }
+  .alert p { display: flex; align-items: center; gap: 0.6em; color: var(--black); font-weight: var(--weight-strong); }
+  .alert p i { flex: none; width: 0.75em; height: 0.75em; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 0.25em rgb(44 221 203 / 0.35); }
+  .alert span { color: rgb(0 0 0 / 0.72); }
+  .quiet { opacity: 0.6; align-content: center; }
+  .dash--web section[data-pane='3'] { grid-auto-rows: auto; grid-template-rows: auto minmax(0, 1fr) auto auto; }
+  footer { color: var(--turquoise-25); opacity: 0.7; font-size: 0.86em; }
+</style>

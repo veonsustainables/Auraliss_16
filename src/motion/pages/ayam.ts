@@ -8,7 +8,7 @@ export default function ayam() {
   const pick = (button: HTMLButtonElement | null) => {
     buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
     direct('motor', { focus: button ? Number(button.dataset.part) : 0 });
-    if (button) cue('ayam', 'perk');
+    if (button) cue('ayam', 'nod');
   };
   const over = (event: Event) => { const b = (event.target as Element).closest<HTMLButtonElement>('button'); if (b && b.getAttribute('aria-pressed') !== 'true') pick(b); };
   list.addEventListener('pointerover', over);

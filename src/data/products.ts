@@ -1,23 +1,23 @@
 /** DRAFT copy for the Products pages. Replace any line freely. */
 
 export const products = {
-  ayam: { name: 'Ayam', role: 'AI Super Engineer', text: 'He comes when a machine sounds wrong. He walks over, gets low, and looks until he knows which part is asking for help.', href: '/products/ayam', label: 'Meet Ayam' },
+  ayam: { name: 'Ayam', role: 'AI Super Engineer', text: 'He leads the engineering. He reads the live data from your machines, walks over to the one that worries him, and looks until he knows why.', href: '/products/ayam', label: 'Meet Ayam' },
   zyren: { name: 'Zyren', role: 'Super Admin', text: 'She sees every station at once. She keeps the plan in order, weighs what could be done, and tells you what she would choose.', href: '/products/zyren', label: 'Meet Zyren' },
   pairTitle: 'Same moment, two points of view',
   /** Scrolling or pointing at a line makes both characters act it out. */
   pair: [
-    { task: 'A machine makes a new noise', ayam: 'Ayam looks for the part that causes it.', zyren: 'Zyren checks what it would delay.', cue: { ayam: { crouch: 1, yaw: 35, look: 'ahead', ears: 1, sit: 0, act: 'perk' }, zyren: { open: 0.5, pitch: 10, look: 'other', zoom: 1 } } },
-    { task: 'An order changes', ayam: 'Ayam works out the new settings.', zyren: 'Zyren moves the plan around it.', cue: { ayam: { crouch: 0, sit: 1, yaw: 10, look: 'other', tilt: 10 }, zyren: { open: 1, pitch: 0, look: 'ahead', zoom: 0.82 } } },
-    { task: 'Two repairs are due at once', ayam: 'Ayam says how long each one takes.', zyren: 'Zyren recommends which goes first.', cue: { ayam: { crouch: 0, sit: 0, yaw: -20, look: 'cursor', tilt: 0 }, zyren: { open: 0, pitch: 4, look: 'cursor', zoom: 1, act: 'nod' } } },
+    { task: 'A machine makes a new noise', ayam: 'Ayam looks for the part that causes it.', zyren: 'Zyren checks what it would delay.', cue: { ayam: { crouch: 1, yaw: 35, look: 'ahead', sit: 0 }, zyren: { open: 0.5, pitch: 10, look: 'other', zoom: 1 } } },
+    { task: 'An order changes', ayam: 'Ayam works out the new settings.', zyren: 'Zyren moves the plan around it.', cue: { ayam: { crouch: 0, sit: 0, pose: 'read', yaw: -16, look: 'ahead' }, zyren: { open: 1, pitch: 0, look: 'ahead', zoom: 0.82 } } },
+    { task: 'Two repairs are due at once', ayam: 'Ayam says how long each one takes.', zyren: 'Zyren recommends which goes first.', cue: { ayam: { crouch: 0, sit: 0, pose: 'cross', yaw: -20, look: 'cursor', act: 'nod' }, zyren: { open: 0, pitch: 4, look: 'cursor', zoom: 1, act: 'nod' } } },
   ],
   call: { title: 'They work best as a pair', text: 'Tell us about your floor, and we will show you where each one helps.', label: 'Talk to us' },
 };
 
 export const ayam = {
   steps: [
-    { title: 'He looks before he touches', text: 'Two sharp eyes take in heat, wear and movement. The ears turn toward whatever the eye cannot see.', cue: { ayam: { zoom: 1.9, yaw: -30, look: 'cursor', ears: 1, sit: 0, crouch: 0, act: 'blink' } } },
-    { title: 'He gets down to the problem', text: 'He goes where the fault is: over cables, between machines, close to the floor.', cue: { ayam: { zoom: 1, crouch: 1, yaw: -64, look: 'ahead', sit: 0, ears: 0.2 } } },
-    { title: 'Then he sits and thinks', text: 'He compares what he found with every repair he has seen, and comes back with one answer and the reason for it.', cue: { ayam: { zoom: 1, crouch: 0, sit: 1, yaw: -22, look: 'cursor', tilt: -9, ears: 0.8 } } },
+    { title: 'He looks before he touches', text: 'Two sharp eyes take in heat, wear and movement. The ears turn toward whatever the eye cannot see.', cue: { ayam: { zoom: 2.1, yaw: -30, look: 'cursor', pose: 'cross', sit: 0, crouch: 0, act: 'blink' } } },
+    { title: 'He gets down to the problem', text: 'He goes where the fault is: over cables, between machines, close to the floor.', cue: { ayam: { zoom: 1, crouch: 1, yaw: -64, look: 'ahead', sit: 0 } } },
+    { title: 'Then he sits and thinks', text: 'He compares what he found with every repair he has seen, and comes back with one answer and the reason for it.', cue: { ayam: { zoom: 1, crouch: 0, sit: 1, yaw: -22, look: 'cursor' } } },
   ],
   openTitle: 'Show him a machine, and he opens it up',
   openText: 'Point at a part to see what it is for.',

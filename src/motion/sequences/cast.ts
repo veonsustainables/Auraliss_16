@@ -13,9 +13,9 @@ export function talk(el: HTMLElement) {
     draw();
     atEnd(() => { state.k = 1; draw(); });
     gsap.set(words, { opacity: 0, x: right ? 26 : -26 });
-    const tl = gsap.timeline({ paused: true, onStart: () => cue(right ? 'zyren' : 'ayam', right ? 'nod' : 'perk') })
+    const tl = gsap.timeline({ paused: true, onStart: () => cue(right ? 'zyren' : 'ayam', right ? 'nod' : 'blink') })
       .to(words, { opacity: 1, x: 0, duration: time.reveal, ease: ease.settle })
-      .to(state, { k: 1, duration: 0.9, ease: ease.move, onUpdate: draw, onComplete: () => cue(right ? 'ayam' : 'zyren', right ? 'perk' : 'blink') }, 0.3);
+      .to(state, { k: 1, duration: 0.9, ease: ease.move, onUpdate: draw, onComplete: () => cue(right ? 'ayam' : 'zyren', right ? 'nod' : 'blink') }, 0.3);
     ScrollTrigger.create({ trigger: li, start: 'top 70%', once: true, onEnter: () => tl.play() });
   });
 }
@@ -60,6 +60,8 @@ export function measure(el: HTMLElement) {
 }
 
 export function tree(el: HTMLElement) {
+  // Further up he sits. Here he stands beside the list.
+  ScrollTrigger.create({ trigger: el, start: 'top bottom', onEnter: () => direct('ayam', { sit: 0, crouch: 0, zoom: 1, yaw: 34, pose: 'check', look: '#parts-tree' }), onLeaveBack: () => direct('ayam', { sit: 1, yaw: -22, look: 'cursor' }) });
   const nodes = all(el, '[data-node]'), lines = all(el, '[data-line]'), box = el.querySelector<HTMLElement>('.tree')!, second = el.querySelectorAll<HTMLElement>('.tree > ul > li');
   // The second branch reaches back to the first one, however tall the list between them is.
   const reach = () => { if (second[0] && second[1]) box.style.setProperty('--up', `${second[1].offsetTop - second[0].offsetTop - 28}px`); };
@@ -71,7 +73,7 @@ export function tree(el: HTMLElement) {
     nodes.forEach((n, i) => { const k = settle(part(p, 0.04 + i * 0.08, 0.2 + i * 0.08)); n.style.opacity = String(Math.min(1, k * 1.4)); n.style.transform = k >= 1 ? '' : `translateX(${((1 - k) * -16).toFixed(1)}px)`; });
     // First down, then across.
     lines.forEach((l, i) => { const k = soft(part(p, 0.07 + i * 0.085, 0.17 + i * 0.085)), down = Math.min(1, k * 2), across = Math.max(0, k * 2 - 1); l.style.clipPath = k >= 1 ? '' : `inset(-2px ${(100 - Math.max(8, across * 100)).toFixed(0)}% ${(100 - down * 100).toFixed(0)}% -2px)`; });
-    if (p > 0.97 && !told) { told = true; cue('ayam', 'hop'); }
+    if (p > 0.97 && !told) { told = true; cue('ayam', 'nod'); direct('ayam', { pose: 'cross' }); }
     if (p < 0.5) told = false;
   }, { from: 'top 72%', to: 'bottom 72%' });
 }

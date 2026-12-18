@@ -1,8 +1,8 @@
-/** Surfaces shared by the robots and the machines. */
+/** Surfaces shared by the characters, the agents and the machines. */
 import { Color, MeshPhysicalMaterial, type MeshPhysicalMaterialParameters, type Texture } from 'three';
 import { TURQUOISE } from './studio';
 
-/** Values every surface reads. One set per actor, so two robots can stand on different floors. */
+/** Values every surface reads. One set per actor, so two characters can stand on different floors. */
 export interface Surroundings {
   uFloor: { value: number };
   /** 1 while the reflection is drawn. */

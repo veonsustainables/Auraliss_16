@@ -1,0 +1,67 @@
+---
+/** Factory Automation: a reading crosses its limit, the phone hears it, Zyren turns to it and a recommendation settles. People decide. */
+import '../../styles/sequences.css';
+import Device from './Device.astro';
+import Mark from '../Mark.astro';
+import { alert as a, dashboards as d } from '../../data/factory';
+const line = 'M0 190C60 182 90 204 140 188S230 196 280 176S360 184 410 160S500 162 545 128S610 110 650 78S740 58 800 50';
+---
+
+<section class="seq alert" data-scene="dusk" data-air='{"auraX":0.55,"floor":0.8,"horizon":-0.3}' data-seq="alert">
+  <div class="seq__hold">
+    <div class="left">
+      <div class="words"><h2>{a.title}</h2><p class="lead">{a.text}</p></div>
+      <div class="chart">
+        <svg viewBox="0 0 800 220" preserveAspectRatio="none" aria-hidden="true">
+          <path class="limit" d="M0 92H800"></path>
+          <path class="trace reading" data-reading d={line}></path>
+          <path class="trace reading reading--over" data-over d={line}></path>
+        </svg>
+        <p class="tag">{a.limit}</p><i class="hit" aria-hidden="true"></i>
+      </div>
+      <div class="choice"><i class="marker" aria-hidden="true"></i><ul>{a.options.map((o, i) => <li data-chosen={i === a.chosen ? '' : undefined}>{o}</li>)}</ul></div>
+      <p class="seq__note">{a.note}</p>
+    </div>
+    <div class="right">
+      <div class="call"><i class="ping" aria-hidden="true"></i><i class="ping" aria-hidden="true"></i><i class="ping" aria-hidden="true"></i><Device kind="phone" class="app" id="alert-phone" view={3}><div class="toast"><b></b><span>{d.alert}</span></div></Device></div>
+      <Mark actor="zyren" class="figure" ask={{ yaw: 18, look: 'ahead', open: 0.15 }} describe />
+    </div>
+  </div>
+</section>
+
+<style>
+  .alert { height: 320svh; overflow-x: clip; }
+  .seq__hold { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: center; gap: var(--s6); }
+  .left { display: grid; gap: var(--s4); }
+  .words { display: grid; gap: var(--s3); }
+  .chart { position: relative; }
+  .chart svg { width: 100%; height: 26svh; overflow: visible; }
+  .limit { fill: none; stroke: rgb(255 255 255 / 0.6); stroke-width: 1; stroke-dasharray: 6 6; vector-effect: non-scaling-stroke; }
+  .reading { stroke-width: 2; }
+  /* Above the limit the line is white. */
+  .reading--over { stroke: var(--white); stroke-width: 3; clip-path: inset(0 0 58% 0); filter: drop-shadow(0 0 0.6rem rgb(255 255 255 / 0.7)); }
+  .tag { position: absolute; left: 0; top: 41.8%; padding-right: 0.6em; translate: 0 -110%; font-size: var(--size-small); color: var(--turquoise-25); }
+  .hit { position: absolute; left: 79.2%; top: 41.8%; width: 0.9rem; height: 0.9rem; margin: -0.45rem; border-radius: 50%; background: var(--white); box-shadow: 0 0 2rem 0.5rem rgb(44 221 203 / 0.7); }
+  .choice { position: relative; border-radius: 99px; box-shadow: inset 0 0 0 1px var(--line-strong); }
+  ul { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); }
+  li { min-height: 3rem; display: grid; place-items: center; padding: 0 var(--s2); text-align: center; line-height: 1.2; color: var(--text-soft); transition: color var(--t-ui); }
+  li[data-chosen] { color: var(--black); font-weight: var(--weight-strong); }
+  .marker { position: absolute; left: calc(100% / 3); top: 0; bottom: 0; width: calc(100% / 3); border-radius: inherit; background: var(--turquoise); }
+  .right { position: relative; height: 78svh; display: grid; grid-template-columns: minmax(0, 0.62fr) minmax(0, 1fr); align-items: center; }
+  .call { position: relative; width: min(100%, 29svh); justify-self: center; }
+  .ping { position: absolute; left: 50%; top: 30%; width: 100%; aspect-ratio: 1; margin: -50% 0 0 -50%; border-radius: 50%; border: 1.5px solid var(--turquoise); opacity: 0; }
+  .figure { height: 70svh; }
+  .toast { opacity: 0; position: absolute; z-index: 2; left: 5%; right: 5%; top: 7%; display: flex; align-items: center; gap: 0.6em; padding: 0.9em 1em; border-radius: 0.3em 1em 0.3em 1em; background: var(--white); color: var(--black); font-size: 6.4cqw; line-height: 1.2; font-weight: var(--weight-strong); box-shadow: 0 1em 2.5em rgb(0 0 0 / 0.6); }
+  .toast b { flex: none; width: 0.8em; height: 0.8em; border-radius: 50%; background: var(--turquoise); box-shadow: 0 0 0 0.25em rgb(44 221 203 / 0.35); }
+  @media (max-width: 36rem), (max-width: 54rem) and (max-aspect-ratio: 1/1) {
+    .alert { height: 260svh; }
+    .seq__hold { grid-template-columns: minmax(0, 1fr); gap: var(--s3); align-content: space-between; }
+    .right { order: -1; height: 33svh; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr); }
+    .call { width: 15.5svh; }
+    .figure { height: 28svh; align-self: start; }
+    .chart svg { height: 14svh; }
+    .left { gap: var(--s3); }
+    .lead { font-size: var(--size-body); }
+    li { font-size: var(--size-small); min-height: 2.75rem; }
+  }
+</style>

@@ -4,6 +4,7 @@ import { getCollection } from 'astro:content';
 import Base from '../layouts/Base.astro';
 import Closing from '../components/Closing.astro';
 import Mark from '../components/Mark.astro';
+import Motif from '../components/factory/Motif.astro';
 import PostCard from '../components/PostCard.astro';
 import Graph from '../components/seq/Graph.astro';
 import Iris from '../components/seq/Iris.astro';
@@ -25,7 +26,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
       <div class="actions" data-rise="0.65"><a class="button" href={link('/contact')}>Talk to us</a><a class="button button--line" href={link('/services')}>See our services</a></div>
     </div>
     <Mark actor="zyren" class="tall" enter="descend" ask={{ yaw: -24 }} describe />
-    <Mark actor="ayam" class="low" ask={{ yaw: -52, ears: 0.8 }} describe />
+    <Mark actor="ayam" class="low" ask={{ yaw: -40, pose: 'cross' }} describe />
   </section>
 
   <section class="section about" data-ground="light" data-scene="day">
@@ -34,7 +35,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
   </section>
 
   <section class="section work" data-scene="hall">
-    <Mark actor="cell" class="machine" ask={{ yaw: 18 }} describe />
+    <Motif class="machine" label="Sensors on an existing pump, the AURALISS unit that reads them, and a phone that shows the live data" />
     <div class="words">
       <h2 class="title" data-reveal>{work.automation.title}</h2>
       <p class="lead" data-rise>{work.automation.text}</p>
@@ -65,7 +66,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
   <section class="showcase" data-scene="dusk" data-video="0.85" aria-label={`${showcase.first} ${showcase.second} ${showcase.third}`}>
     <Iris />
     <p class="big" aria-hidden="true"><span data-reveal>{showcase.first}</span><span data-reveal="0.15">{showcase.second}</span><span data-reveal="0.3">{showcase.third}</span></p>
-    <Mark actor="ayam" class="walker" enter="walk-left" ask={{ yaw: 42, look: 'other', ears: 0.9, pace: 0.85 }} />
+    <Mark actor="ayam" class="walker" enter="walk-left" ask={{ yaw: 38, look: 'other', pose: 'read', pace: 0.9 }} />
     <Mark actor="zyren" class="glider" enter="descend" ask={{ yaw: -40, look: 'other' }} />
   </section>
 
@@ -118,7 +119,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
   .line { display: block; white-space: nowrap; }
   .hero .lead { max-width: 30rem; }
   .tall { position: absolute; right: 13vw; bottom: 12svh; width: 38vw; height: min(62svh, 52rem); }
-  .low { position: absolute; right: 1vw; bottom: 8svh; width: 21vw; height: min(42svh, 34rem); }
+  .low { position: absolute; right: -1.5vw; bottom: 7svh; width: 21vw; height: min(54svh, 44rem); }
 
   /* Statement */
   .about { display: grid; gap: var(--s6); }
@@ -143,7 +144,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
   .big { max-width: none; font-size: min(10.5vw, 19svh); line-height: 0.98; letter-spacing: -0.045em; font-weight: var(--weight-display); font-variation-settings: 'SHRP' 100; display: grid; }
   .big span:nth-child(2) { justify-self: center; }
   .big span:nth-child(3) { justify-self: end; }
-  .walker { position: absolute; left: 14vw; bottom: 14svh; width: 26vw; height: min(48svh, 38rem); }
+  .walker { position: absolute; left: 14vw; bottom: 13svh; width: 26vw; height: min(60svh, 48rem); }
   .glider { position: absolute; right: 13vw; bottom: 16svh; width: 42vw; height: min(72svh, 58rem); }
 
   .head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--s4); margin-bottom: var(--s6); }
@@ -171,7 +172,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
     .hero .huge { font-size: clamp(2.1rem, min(12.2vw, 7.4svh), 5rem); }
     .hero .words { gap: var(--s3); }
     .tall { right: 2vw; width: 56vw; bottom: 47svh; height: 42svh; }
-    .low { right: 44vw; width: 54vw; bottom: 45svh; height: 21svh; }
+    .low { right: 50vw; width: 48vw; bottom: 45svh; height: 28svh; }
     .about .lead { justify-self: start; }
     .work, .work--twin { grid-template-columns: minmax(0, 1fr); align-content: center; min-height: 0; }
     .machine { height: 46svh; margin: 0 calc(var(--gutter) * -0.6); }
@@ -180,7 +181,7 @@ const posts = (await getCollection('blog')).sort((a, b) => b.data.date.getTime()
     .needs a { grid-template-columns: 1fr; }
     .showcase { min-height: 130svh; }
     .big { font-size: min(13.4vw, 10svh); }
-    .walker { left: 2vw; width: 62vw; height: 22svh; bottom: 12svh; }
+    .walker { left: 2vw; width: 56vw; height: 28svh; bottom: 12svh; }
     .glider { right: 5vw; width: 44vw; height: 40svh; bottom: 13svh; }
     .quotes ul { grid-template-columns: 1fr; gap: var(--s6); }
     .research { grid-template-columns: 1fr; }

@@ -18,5 +18,5 @@ AURALISS_Claude_Code_Prompt*.md
 .claude/
 /references/
 
-# Screenshots for comparing versions. They are large, and qa/shoot.mjs makes them again from the tag v2-frozen.
+# Screenshots for comparing versions. They are large, and qa/shoot.mjs makes them again from the frozen tag.
 qa/**/*.jpg

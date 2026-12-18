@@ -10,9 +10,9 @@ import { phone } from '../motion/tokens';
 import { createAtmosphere, MAX_QUIET } from './atmosphere';
 import { createMotes } from './motes';
 import { createPicture, MAX_LIGHT } from './picture';
-import { loadModel } from './robots/models';
-import { clamp, follow, mix, smooth } from './robots/motion';
-import { makeStudio, TURQUOISE } from './robots/studio';
+import { loadModel } from './shared/models';
+import { clamp, follow, mix, smooth } from './shared/motion';
+import { makeStudio, TURQUOISE } from './shared/studio';
 import { mood, type ActorName } from './score';
 import { weather, weatherKeys, type Weather, type WeatherName } from './weather';
 
@@ -66,10 +66,6 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
       const [{ MotorActor }, model] = await Promise.all([import('./machines/motor'), loadModel('motor')]);
       return new MotorActor(name, model, env);
     }
-    if (name === 'cell') {
-      const [{ CellActor }, arm, motor] = await Promise.all([import('./machines/cell'), loadModel('arm'), loadModel('motor')]);
-      return new CellActor(arm, motor, env);
-    }
     if (name === 'kiln') return new (await import('./agents/kiln')).KilnActor(env, small);
     return new (await import('./agents/murmur')).MurmurActor(small);
   }
@@ -78,8 +74,12 @@ export async function createStage(canvas: HTMLCanvasElement, videos: string[]) {
     if (!job) {
       job = make(name).then(async (actor) => {
         actors.add(actor.root, actor.shadow);
-        // Shaders are prepared before the first appearance, so nothing stutters on stage.
-        await renderer.compileAsync(actors, camera).catch(() => {});
+        // Shaders are prepared before the first appearance, and for the buffer they are drawn into, so nothing stutters on stage.
+        const target = renderer.getRenderTarget();
+        renderer.setRenderTarget(picture.layer);
+        const compiled = renderer.compileAsync(actors, camera).catch(() => {});
+        renderer.setRenderTarget(target);
+        await compiled;
         cast.set(name, actor);
         actor.setMarks(marks.filter((m) => m.el.dataset.actor === name));
         fresh.set(name, 0);

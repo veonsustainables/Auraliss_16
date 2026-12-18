@@ -1,9 +1,9 @@
 /** The gear motor that runs through the site, and its digital twin: the same parts, drawn in light. */
 import { AdditiveBlending, Group, Mesh, ShaderMaterial, type Texture } from 'three';
 import { Actor, type View } from '../actor';
-import { makeSurroundings } from '../robots/materials';
-import type { Model } from '../robots/models';
-import { clamp, follow, mix, Spring } from '../robots/motion';
+import { makeSurroundings } from '../shared/materials';
+import type { Model } from '../shared/models';
+import { clamp, follow, mix, Spring } from '../shared/motion';
 import type { Direction } from '../score';
 import { addPart, type Finish, type PartLight } from './parts';
 

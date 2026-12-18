@@ -3,7 +3,6 @@
  * the script takes it back to its beginning and lets the scroll bring it to its end. Without motion it is simply finished.
  */
 import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { phone } from '../tokens';
 
 export const part = (p: number, a: number, b: number) => Math.min(1, Math.max(0, (p - a) / (b - a)));
@@ -29,18 +28,27 @@ export function scrub(el: Element, draw: (p: number) => void, { from = 'top top'
   gsap.to(state, { p: 1, ease: 'none', onUpdate: () => draw(state.p), scrollTrigger: { trigger, start: from, end: to, scrub: smooth, invalidateOnRefresh: true } });
   finals.add(() => draw(1));
 }
-/** Runs each frame while the element is on screen. */
+/** Runs each frame while the element is on screen. Meanwhile it carries data-alive, so that animations in CSS rest with it. */
 export function alive(el: Element, frame: (seconds: number, dt: number) => void) {
   let on = false;
-  const tick = (t: number, ms: number) => frame(t, Math.min(0.05, ms / 1000)), set = (go: boolean) => { if (go === on) return; on = go; if (go) gsap.ticker.add(tick); else gsap.ticker.remove(tick); };
-  ScrollTrigger.create({ trigger: el, start: 'top bottom', end: 'bottom top', onToggle: (s) => set(s.isActive), onRefresh: (s) => set(s.isActive) });
-  finals.add(() => set(false));
+  const tick = (t: number, ms: number) => frame(t, Math.min(0.05, ms / 1000)), set = (go: boolean) => { if (go === on) return; on = go; el.toggleAttribute('data-alive', go); if (go) gsap.ticker.add(tick); else gsap.ticker.remove(tick); };
+  const watch = new IntersectionObserver((seen) => set(seen.at(-1)!.isIntersecting));
+  watch.observe(el);
+  finals.add(() => { watch.disconnect(); set(false); });
 }
 interface Course { w: number; h: number; long: number; at: { x: number; y: number; far: number }[] }
-const courses = new WeakMap<SVGPathElement, Course>();
+const courses = new WeakMap<SVGPathElement, Course>(), sizes = new WeakMap<SVGSVGElement, { frame: number; w: number; h: number }>();
+/** Measuring makes the browser lay the page out, so each drawing is measured once a frame at most. */
+function sizeOf(svg: SVGSVGElement) {
+  const old = sizes.get(svg), frame = gsap.ticker.frame;
+  if (old?.frame === frame) return old;
+  const now = { frame, w: svg.clientWidth, h: svg.clientHeight };
+  sizes.set(svg, now);
+  return now;
+}
 /** The line as it is on the screen. A drawing can be stretched, so lengths are measured there and not in the file. */
 function course(line: SVGPathElement): Course {
-  const svg = line.ownerSVGElement!, w = svg.clientWidth, h = svg.clientHeight, old = courses.get(line);
+  const { w, h } = sizeOf(line.ownerSVGElement!), old = courses.get(line);
   if (old && old.w === w && old.h === h) return old;
   const m = line.getScreenCTM(), sx = m ? Math.hypot(m.a, m.b) : 1, sy = m ? Math.hypot(m.c, m.d) : 1, total = line.getTotalLength(), n = Math.min(900, Math.max(2, Math.ceil(total / 3))), at: Course['at'] = [];
   let far = 0;

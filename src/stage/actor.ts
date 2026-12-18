@@ -6,8 +6,8 @@
 import { Object3D, PlaneGeometry, Mesh, ShaderMaterial, Vector3 } from 'three';
 import { directionOf, takeCue, type ActorName, type Direction } from './score';
 import type { Weather } from './weather';
-import { mix, smooth, Spring } from './robots/motion';
-import type { Surroundings } from './robots/materials';
+import { mix, smooth, Spring } from './shared/motion';
+import type { Surroundings } from './shared/materials';
 
 export interface MarkData { el: HTMLElement; section: Element; ask: Direction; enter: string }
 export interface View { W: number; H: number; dt: number; time: number; pointer: { x: number; y: number; on: number }; actors: Map<ActorName, Actor>; quick: boolean; /** The phone layout, with words under the picture. */ narrow: boolean; /** The light of the section, and how many pixels are drawn for each pixel of the page. */ air: Weather; ratio: number }

@@ -36,7 +36,10 @@ export function scenes() {
         if (act) cue(who, act);
       }
     };
+    const lazy = list.dataset.lazy !== undefined;
     const find = () => {
+      // Directions for later scenes wait until the list comes into view, when the same characters appear above it.
+      if (lazy && active < 0 && list.getBoundingClientRect().top > innerHeight) return;
       const line = innerHeight * 0.62;
       let i = 0;
       steps.forEach((step, k) => { if (step.getBoundingClientRect().top < line) i = k; });
